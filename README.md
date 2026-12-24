@@ -8,7 +8,7 @@
 
 桌面端：[中文](docs/preview-desktop.jpg) · [English](docs/preview-en.jpg) · [Deutsch](docs/preview-de.jpg) · [语言菜单](docs/preview-language.jpg) · [个人兴趣](docs/preview-interests.jpg)
 
-项目视频：[IARC Mission 10](docs/preview-iarc.jpg) · [巴图鲁 Booster T1](docs/preview-baturu.jpg)
+项目视频：[Tinker Robot Viewer](docs/preview-tinker.jpg) · [IARC Mission 10](docs/preview-iarc.jpg) · [巴图鲁 Booster T1](docs/preview-baturu.jpg)
 
 [完整页面](docs/preview-full.jpg) · [移动端](docs/preview-mobile.jpg) · [深色模式](docs/preview-dark.jpg)
 
@@ -21,7 +21,7 @@
 - **实践经历**：北京厘清智能、天津昊晨科技
 - **技术能力**：精简为 4 类核心栈；**联系方式**与一页版中文简历 PDF
 - **个人兴趣**：PCB、单片机、机器人开发、无人机，每项配一句个人化文案和一段视频
-- **项目视频**：IARC Mission 10 仿真录屏、机器人巴图鲁挑战赛 Booster T1 运控模型仿真验证
+- **项目视频**：Tinker Robot Viewer 位姿示教预览、IARC Mission 10 仿真录屏、机器人巴图鲁挑战赛 Booster T1 运控模型仿真验证
 
 内容整理自个人简历与 GitHub 仓库，项目日期和数字均以简历 / 仓库为准。
 
@@ -42,8 +42,8 @@
 - 响应式布局：桌面、平板、手机；移动端为全屏菜单，背景内容在菜单打开时置为 `inert`
 - 无障碍：语义化标题与地标、跳转链接、键盘焦点样式、`prefers-reduced-motion`、`html[lang]` 随语言更新；axe-core 检查无违规
 - 404 页同样支持三语，并有独立语言按钮；技术图注、SVG 标注和设计性英文小标签保留英文
-- 三个项目配图为手写 SVG（MCP 工具矩阵、评分感知 A* 栅格、人形步态图）；IARC 与巴图鲁项目页内同时嵌入仿真视频
-- 6 段本地 MP4 视频（2 段项目仿真 + 4 段个人兴趣，均已移除音轨），原生 controls、poster 预览、无自动播放，仅预加载元数据，不依赖第三方平台
+- 三个项目配图为手写 SVG（MCP 工具矩阵、评分感知 A* 栅格、人形步态图）；三个项目页内均嵌入视频（Tinker Robot Viewer、IARC 仿真录屏、Baturu 运控仿真）
+- 7 段本地 MP4 视频（3 段项目视频 + 4 段个人兴趣，均已移除音轨），原生 controls、poster 预览、无自动播放，仅预加载元数据，不依赖第三方平台
 - 页面加载无第三方请求：没有字体 CDN、统计脚本或外部 JS
 
 ## 本地预览
@@ -67,8 +67,8 @@ python3 -m http.server 8000
 │   │   └── i18n-data.js      # 生成的 en/de 词典
 │   ├── fonts/                # 字体子集与 OFL 许可
 │   ├── img/                  # favicon、分享图、纹理、视频海报
-│   ├── img/video/            # 6 张视频封面
-│   ├── videos/               # 6 段 MP4 视频
+│   ├── img/video/            # 7 张视频封面
+│   ├── videos/               # 7 段 MP4 视频
 │   └── files/                # 简历 PDF
 ├── docs/                     # README 预览图
 ├── i18n/

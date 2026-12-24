@@ -396,9 +396,18 @@
             </p>
           </header>
 
-          <figure class="feature-visual reveal" style="--d:1">
-            <div class="plot">
-              <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="MCP 工具矩阵示意：16 个机械臂工具与 9 个视觉工具，共 25 个工具" data-i18n-aria-label="tinker.figure.aria">
+          <div class="feature-visual reveal" style="--d:1">
+            <figure class="video-figure">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" poster="assets/img/video/tinker.jpg" width="1280" height="720" aria-label="Tinker Robot Viewer：拖拽末端执行器做 CPU IK 预览" data-i18n-aria-label="tinker.video.caption">
+                  <source src="assets/videos/tinker.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="plot-caption"><span>VIDEO</span><span class="caption-text" data-i18n="tinker.video.caption">Tinker Robot Viewer：拖拽末端执行器做 CPU IK 预览</span></figcaption>
+            </figure>
+            <figure class="plot-figure">
+              <div class="plot">
+                <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="MCP 工具矩阵示意：16 个机械臂工具与 9 个视觉工具，共 25 个工具" data-i18n-aria-label="tinker.figure.aria">
                 <text x="24" y="30" class="t-dim">MCP / STREAMABLE HTTP</text>
 
                 <text x="24" y="64" class="t-strong">ARM / 16</text>
@@ -449,8 +458,9 @@
                 <text x="496" y="294" text-anchor="end" class="t-dim">lease · 120 s expiry · stop latch</text>
               </svg>
             </div>
-            <figcaption class="plot-caption"><span>FIG. 01</span> 25 tools · 2 endpoints · 1 execution lease</figcaption>
-          </figure>
+              <figcaption class="plot-caption"><span>FIG. 01</span> 25 tools · 2 endpoints · 1 execution lease</figcaption>
+            </figure>
+          </div>
 
           <div class="feature-body reveal" style="--d:1">
             <ul>

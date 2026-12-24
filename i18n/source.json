@@ -1301,6 +1301,14 @@
       "tag": "h3",
       "hasHtml": true
     },
+    "tinker.video.caption": {
+      "zh": "Tinker Robot Viewer：拖拽末端执行器做 CPU IK 预览",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "span",
+      "hasHtml": false
+    },
     "ui.copy.done": {
       "zh": "邮箱已复制",
       "type": "ui",

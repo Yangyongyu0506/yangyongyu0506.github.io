@@ -170,5 +170,6 @@
   "interests.pcb.video": "PCB-Design- und Fertigungsvideo",
   "interests.robot.title": "Robotikentwicklung",
   "interests.robot.body": "Mich fasziniert es, Teile, Schaltungen und Code in einen Körper zu stecken und ihn dann zum Leben zu bringen.",
-  "interests.robot.video": "Robotikentwicklungs- und Simulations-Debugging-Video"
+  "interests.robot.video": "Robotikentwicklungs- und Simulations-Debugging-Video",
+  "tinker.video.caption": "Tinker Robot Viewer: Endeffektor für CPU-IK-Vorschau ziehen"
 }

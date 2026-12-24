@@ -170,5 +170,6 @@
   "interests.pcb.video": "PCB design and fabrication video",
   "interests.robot.title": "Robot Development",
   "interests.robot.body": "I am fascinated by fitting parts, circuits, and code into one body and watching it come to life.",
-  "interests.robot.video": "Robot development and simulation debugging video"
+  "interests.robot.video": "Robot development and simulation debugging video",
+  "tinker.video.caption": "Tinker Robot Viewer: dragging the end effector for CPU IK previews"
 }
