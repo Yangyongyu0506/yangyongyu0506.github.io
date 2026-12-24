@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>杨涌玉 Yongyu Yang — 机器人操作 · 人形机器人强化学习 · 多机自主系统</title>
+  <meta name="description" content="清华大学自动化系本科生杨涌玉的个人主页：机器人操作、人形机器人强化学习与多机自主系统。Tinker@FuRoC 操作组、IARC Mission 10 队长、机器人巴图鲁挑战赛。">
+  <meta name="author" content="杨涌玉 Yongyu Yang">
+  <meta name="theme-color" content="#111214">
+  <link rel="canonical" href="https://yangyongyu0506.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="杨涌玉 · Yongyu Yang">
+  <meta property="og:title" content="杨涌玉 Yongyu Yang — 具身智能与机器人系统">
+  <meta property="og:description" content="清华大学自动化系本科生。做机器人操作、人形机器人强化学习与多机自主系统，把感知、决策与控制连成能在真实世界里跑通的链路。">
+  <meta property="og:url" content="https://yangyongyu0506.github.io/">
+  <meta property="og:image" content="https://yangyongyu0506.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="杨涌玉 Yongyu Yang — 具身智能与机器人系统">
+  <meta name="twitter:description" content="清华大学自动化系本科生。机器人操作、人形机器人强化学习与多机自主系统。">
+  <meta name="twitter:image" content="https://yangyongyu0506.github.io/assets/img/og.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/noto-serif-sc-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var stored = localStorage.getItem('yy-theme');
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = (stored === 'dark' || stored === 'light') ? stored : (dark ? 'dark' : 'light');
+      } catch (err) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "杨涌玉",
+    "alternateName": "Yongyu Yang",
+    "url": "https://yangyongyu0506.github.io/",
+    "image": "https://yangyongyu0506.github.io/assets/img/og.png",
+    "email": "yang-yy24@mails.tsinghua.edu.cn",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "清华大学自动化系" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "清华大学" },
+    "knowsAbout": ["机器人操作", "人形机器人强化学习", "多机自主系统", "ROS 2", "Isaac Lab", "PX4"],
+    "sameAs": ["https://github.com/Yangyongyu0506"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path class="solid" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></symbol>
+    <symbol id="i-arm" viewBox="0 0 32 32">
+      <path d="M6 27h20M16 27v-7"/>
+      <circle cx="16" cy="19" r="2"/>
+      <path d="M17.5 17.5 24 11"/>
+      <circle cx="24.5" cy="10.5" r="2"/>
+      <path d="m26 9 3-3M29 6l-1 4M29 6l-4 1M24.5 8.5 22.5 6.5"/>
+    </symbol>
+    <symbol id="i-humanoid" viewBox="0 0 32 32">
+      <circle cx="16" cy="5.5" r="2.7"/>
+      <path d="M16 8.5v9M16 11.5 10 16M16 11.5l6 4.5M16 17.5l-5 8M16 17.5l5 8"/>
+    </symbol>
+    <symbol id="i-drone" viewBox="0 0 32 32">
+      <path d="M6.5 6.5 13 13M25.5 6.5 19 13M6.5 25.5 13 19M25.5 25.5 19 19"/>
+      <rect x="13" y="13" width="6" height="6" rx="1.6"/>
+      <circle cx="6.5" cy="6.5" r="2.5"/>
+      <circle cx="25.5" cy="6.5" r="2.5"/>
+      <circle cx="6.5" cy="25.5" r="2.5"/>
+      <circle cx="25.5" cy="25.5" r="2.5"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span class="brand-text">杨涌玉<span class="brand-dot">.</span></span>
+        <span class="sr-only">返回首页</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主要导航">
+        <a href="#research">研究</a>
+        <a href="#work">项目</a>
+        <a href="#open-source">开源</a>
+        <a href="#experience">经历</a>
+        <a href="#stack">能力</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式" title="切换主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <a class="btn btn-sm btn-line header-resume" href="assets/files/yangyongyu-resume-zh.pdf" download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>简历</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开导航菜单">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" aria-hidden="true" inert>
+    <div class="mobile-nav-links">
+      <a href="#research"><span>01</span>研究方向</a>
+      <a href="#work"><span>02</span>项目经历</a>
+      <a href="#open-source"><span>03</span>开源与协作</a>
+      <a href="#experience"><span>04</span>实践经历</a>
+      <a href="#stack"><span>05</span>技术能力</a>
+      <a href="#contact"><span>06</span>联系</a>
+    </div>
+    <p class="mobile-nav-note">
+      <span class="live-dot" aria-hidden="true"></span>
+      机器人操作 · 人形机器人强化学习 · 多机自主系统
+    </p>
+    <div class="mobile-nav-foot">
+      <a class="btn btn-sm btn-line" href="assets/files/yangyongyu-resume-zh.pdf" download>
+        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+        <span>下载简历 PDF</span>
+      </a>
+      <a class="mobile-nav-extra" href="https://github.com/Yangyongyu0506" target="_blank" rel="noopener">
+        <svg class="icon icon-github" aria-hidden="true"><use href="#i-github"></use></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="mobile-nav-extra" href="mailto:yang-yy24@mails.tsinghua.edu.cn">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+        <span>邮件</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-orbit"><span></span></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="live-dot" aria-hidden="true"></span>
+            清华大学 · 自动化系
+            <span class="eyebrow-sep">/</span>
+            2024 — 2028
+          </p>
+
+          <h1 class="hero-name reveal" id="hero-title" style="--d:1">杨涌玉<span class="hero-dot">.</span></h1>
+          <p class="hero-latin reveal" style="--d:2">YONGYU YANG</p>
+
+          <p class="hero-roles reveal" style="--d:3">
+            机器人操作<span class="role-sep">/</span>人形机器人强化学习<span class="role-sep">/</span>多机自主系统
+          </p>
+
+          <p class="hero-lede reveal" style="--d:4">
+            我在机械臂、人形与无人机上做同一件事：<br class="lede-br">让感知、决策与控制连成一条能在真实世界跑通的链路。
+          </p>
+
+          <p class="hero-desc reveal" style="--d:5">
+            清华大学自动化系本科在读（大三）。目前在 Tinker@FuRoC 操作组，把机械臂抓取链路从 ROS 2 Action 迁移到面向 Agent 的 MCP 服务；曾任 IARC Mission 10 队长。
+          </p>
+
+          <div class="hero-actions reveal" style="--d:6">
+            <a class="btn btn-primary" href="#work">
+              <span>查看项目</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn-ghost" href="assets/files/yangyongyu-resume-zh.pdf" download>
+              <span>下载简历</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            </a>
+            <a class="link-mono" href="https://github.com/Yangyongyu0506" target="_blank" rel="noopener">
+              GitHub
+              <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="embodiment reveal" style="--d:4" aria-label="三种机器人形态">
+          <div class="emb-head">
+            <span>EMBODIMENT</span>
+            <span>三种形态</span>
+          </div>
+          <ul class="emb-list">
+            <li class="emb-row">
+              <span class="emb-idx">01</span>
+              <svg class="emb-icon" aria-hidden="true"><use href="#i-arm"></use></svg>
+              <span class="emb-main">
+                <strong>机械臂</strong>
+                <em>ARM</em>
+              </span>
+              <span class="emb-meta">
+                <span class="emb-stack">xArm7 · MCP · cuRobo</span>
+                <span class="emb-proj">Tinker@FuRoC <span class="emb-now">NOW</span></span>
+              </span>
+            </li>
+            <li class="emb-row">
+              <span class="emb-idx">02</span>
+              <svg class="emb-icon" aria-hidden="true"><use href="#i-humanoid"></use></svg>
+              <span class="emb-main">
+                <strong>人形</strong>
+                <em>HUMANOID</em>
+              </span>
+              <span class="emb-meta">
+                <span class="emb-stack">Booster T1 · Isaac Lab</span>
+                <span class="emb-proj">机器人巴图鲁挑战赛</span>
+              </span>
+            </li>
+            <li class="emb-row">
+              <span class="emb-idx">03</span>
+              <svg class="emb-icon" aria-hidden="true"><use href="#i-drone"></use></svg>
+              <span class="emb-main">
+                <strong>无人机</strong>
+                <em>AERIAL</em>
+              </span>
+              <span class="emb-meta">
+                <span class="emb-stack">PX4 · ROS 2</span>
+                <span class="emb-proj">IARC Mission 10</span>
+              </span>
+            </li>
+          </ul>
+          <div class="emb-foot">
+            <span class="emb-loop">感知 <i aria-hidden="true">→</i> 决策 <i aria-hidden="true">→</i> 控制 <i aria-hidden="true">→</i> 验证</span>
+            <span class="emb-one">ONE LOOP</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="container hero-band reveal" style="--d:7">
+        <dl class="facts">
+          <div class="fact">
+            <dt>教育</dt>
+            <dd>清华大学 · 自动化系 · 本科（大三）</dd>
+          </div>
+          <div class="fact">
+            <dt>GPA</dt>
+            <dd>3.8 <span class="fact-unit">/ 4.0</span></dd>
+          </div>
+          <div class="fact">
+            <dt>CET-6</dt>
+            <dd>654</dd>
+          </div>
+          <div class="fact">
+            <dt>所在地</dt>
+            <dd>北京 · 清华园</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= Research ================= -->
+    <section class="section" id="research">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span class="idx">01</span><span class="slash">/</span><span>Research</span></p>
+          <div class="section-head-row">
+            <h2>研究方向</h2>
+            <p class="section-lead">三条线，一个共同的问题：让机器人从「能运行」走到「能可靠地完成任务」。</p>
+          </div>
+        </header>
+
+        <div class="research-grid">
+          <article class="research-card reveal" style="--d:0">
+            <div class="rc-top">
+              <span class="rc-num">01</span>
+              <svg class="rc-icon" aria-hidden="true"><use href="#i-arm"></use></svg>
+            </div>
+            <h3>机器人操作与具身技能</h3>
+            <p class="rc-en">Manipulation &amp; Embodied Skills</p>
+            <p>抓取生成、运动规划、执行安全与失败恢复；把机器人<span class="nowrap">能力</span>封装成 Agent 可调用的技能接口。</p>
+            <div class="rc-foot">
+              <span>Tinker@FuRoC · xArm7</span>
+              <a class="text-link" href="#tinker">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+          </article>
+
+          <article class="research-card reveal" style="--d:1">
+            <div class="rc-top">
+              <span class="rc-num">02</span>
+              <svg class="rc-icon" aria-hidden="true"><use href="#i-humanoid"></use></svg>
+            </div>
+            <h3>人形机器人强化学习</h3>
+            <p class="rc-en">Humanoid Reinforcement Learning</p>
+            <p>Isaac Lab 训练管线、奖励与步态设计、sim2real 部署与失效分析。</p>
+            <div class="rc-foot">
+              <span>巴图鲁挑战赛 · Booster T1</span>
+              <a class="text-link" href="#warrior">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+          </article>
+
+          <article class="research-card reveal" style="--d:2">
+            <div class="rc-top">
+              <span class="rc-num">03</span>
+              <svg class="rc-icon" aria-hidden="true"><use href="#i-drone"></use></svg>
+            </div>
+            <h3>多机自主系统</h3>
+            <p class="rc-en">Multi-UAV Autonomy</p>
+            <p>ROS 2 + PX4 任务栈、定位与建图、评分感知路径规划及人机交互地面站。</p>
+            <div class="rc-foot">
+              <span>IARC Mission 10 · 队长</span>
+              <a class="text-link" href="#iarc">查看项目 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Work ================= -->
+    <section class="section section--alt" id="work">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span class="idx">02</span><span class="slash">/</span><span>Selected Work</span></p>
+          <div class="section-head-row">
+            <h2>项目经历</h2>
+            <p class="section-lead">从机械臂抓取到人形步态，再到无人机任务系统。除了算法，我更关心让算法在整机上跑通的那部分工程。</p>
+          </div>
+        </header>
+
+        <!-- Tinker -->
+        <article class="feature" id="tinker">
+          <header class="feature-head reveal">
+            <p class="case-kicker"><span class="case-no">CASE 01</span><span class="case-sep">/</span><span>RoboCup@Home</span></p>
+            <h3 class="feature-title">Tinker：把<span class="nowrap">抓取链路</span><span class="nowrap">搬进 MCP</span></h3>
+            <p class="feature-meta">
+              <span>清华大学 Tinker 队（FuRoC）</span>
+              <span class="meta-sep">·</span>
+              <span>操作组成员</span>
+              <span class="meta-sep">·</span>
+              <span class="meta-date">2026.03 — 至今</span>
+            </p>
+          </header>
+
+          <figure class="feature-visual reveal" style="--d:1">
+            <div class="plot">
+              <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="MCP 工具矩阵示意：16 个机械臂工具与 9 个视觉工具，共 25 个工具">
+                <text x="24" y="30" class="t-dim">MCP / STREAMABLE HTTP</text>
+
+                <text x="24" y="64" class="t-strong">ARM / 16</text>
+                <text x="280" y="64" class="t-strong">CAMERA / 9</text>
+
+                <g class="matrix">
+                  <rect class="cell arm on" style="--i:0" x="24" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:1" x="62" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:2" x="100" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on low" style="--i:3" x="138" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:4" x="24" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on low" style="--i:5" x="62" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:6" x="100" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:7" x="138" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:8" x="24" y="154" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:9" x="62" y="154" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on low" style="--i:10" x="100" y="154" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:11" x="138" y="154" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on low" style="--i:12" x="24" y="192" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:13" x="62" y="192" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on" style="--i:14" x="100" y="192" width="28" height="28" rx="2"/>
+                  <rect class="cell arm on low" style="--i:15" x="138" y="192" width="28" height="28" rx="2"/>
+
+                  <rect class="cell cam on" style="--i:0" x="280" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on" style="--i:1" x="318" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on low" style="--i:2" x="356" y="78" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on" style="--i:3" x="280" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on" style="--i:4" x="318" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on" style="--i:5" x="356" y="116" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on low" style="--i:6" x="280" y="154" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on" style="--i:7" x="318" y="154" width="28" height="28" rx="2"/>
+                  <rect class="cell cam on" style="--i:8" x="356" y="154" width="28" height="28" rx="2"/>
+                </g>
+
+                <text class="svg-num" x="496" y="142" text-anchor="end">25</text>
+                <text x="496" y="164" text-anchor="end" class="t-accent">TOOLS</text>
+
+                <line x1="24" y1="246" x2="496" y2="246" class="rule"/>
+
+                <g class="chips">
+                  <rect x="24" y="264" width="140" height="30" rx="3"/>
+                  <text x="94" y="283" text-anchor="middle" class="t-chip">POST /arm</text>
+                  <rect x="174" y="264" width="158" height="30" rx="3"/>
+                  <text x="253" y="283" text-anchor="middle" class="t-chip">POST /camera</text>
+                </g>
+
+                <text x="496" y="274" text-anchor="end" class="t-strong">job_id + plan_id</text>
+                <text x="496" y="294" text-anchor="end" class="t-dim">lease · 120 s expiry · stop latch</text>
+              </svg>
+            </div>
+            <figcaption class="plot-caption"><span>FIG. 01</span> 25 tools · 2 endpoints · 1 execution lease</figcaption>
+          </figure>
+
+          <div class="feature-body reveal" style="--d:1">
+            <ul>
+              <li><strong>抓取链路 MCP 化</strong>：把抓取链路从 ROS 2 Action 重构为面向 Agent 的 MCP 服务，直连 xArm7 SDK、cuRobo、GraspGen 与 RealSense；提供 <code>arm</code> / <code>camera</code> 两个 Streamable HTTP 端点与 <strong class="nowrap">25 个工具</strong>（16 机械臂 + 9 视觉），Agent 可编排「看—选—抓—放」。</li>
+              <li><strong>执行安全</strong>：<code>job_id</code> + <code>plan_id</code> 两阶段执行、execution lease 串行化准入；计划 <strong>120 s</strong> 过期、<span class="nowrap">执行前</span>重校验状态与碰撞、stop 锁存，并按错误类型区分「可切换候选」与「立即停机」。</li>
+              <li><strong>位姿示教</strong>：C++ WebGUI + Three.js 拖拽末端执行器做 CPU IK 预览，导出 YAML 位姿库，与 MCP <code>move_to_saved_pose</code> 及同名 ROS 2 action server 打通。</li>
+            </ul>
+          </div>
+
+          <footer class="feature-foot reveal" style="--d:2">
+            <ul class="tags">
+              <li>ROS 2</li>
+              <li>MCP</li>
+              <li>xArm7</li>
+              <li>cuRobo</li>
+              <li>GraspGen</li>
+              <li>RealSense</li>
+              <li>C++17</li>
+              <li>Three.js</li>
+            </ul>
+            <div class="feature-links">
+              <a class="text-link" href="https://tinkerfuroc.github.io/" target="_blank" rel="noopener">队伍主页 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- IARC -->
+        <article class="feature feature--reverse" id="iarc">
+          <header class="feature-head reveal">
+            <p class="case-kicker"><span class="case-no">CASE 02</span><span class="case-sep">/</span><span>IARC Mission 10</span></p>
+            <h3 class="feature-title">IARC：在雷区里，让无人机自己<span class="nowrap">规划</span>、飞行与回报</h3>
+            <p class="feature-meta">
+              <span>国际空中机器人大赛 Mission 10</span>
+              <span class="meta-sep">·</span>
+              <span>队长</span>
+              <span class="meta-sep">·</span>
+              <span class="meta-date">2026.04 — 2026.08</span>
+            </p>
+          </header>
+
+          <figure class="feature-visual reveal" style="--d:1">
+            <div class="plot">
+              <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="评分感知路径规划示意：在地雷栅格中绕过危险区域，穿过绿区到达目标">
+                <defs>
+                  <pattern id="iarc-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M0 0H24M0 0V24" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <text x="24" y="30" class="t-accent">SCORE-AWARE A*</text>
+                <text x="496" y="30" text-anchor="end" class="t-dim">25 CANDIDATES · 10 S</text>
+
+                <rect x="72" y="72" width="384" height="240" fill="url(#iarc-grid)" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+                <rect x="216" y="72" width="72" height="240" fill="rgba(105,170,124,.14)" stroke="rgba(129,196,148,.5)" stroke-width="1" stroke-dasharray="4 4"/>
+                <text x="252" y="88" text-anchor="middle" class="t-green">GREEN ZONE</text>
+
+                <g class="mines">
+                  <circle cx="132" cy="252" r="3"/>
+                  <circle cx="156" cy="228" r="3"/>
+                  <circle cx="180" cy="252" r="3"/>
+                  <circle cx="204" cy="180" r="3"/>
+                  <circle cx="228" cy="228" r="3"/>
+                  <circle cx="276" cy="252" r="3"/>
+                  <circle cx="300" cy="204" r="3"/>
+                  <circle cx="348" cy="156" r="3"/>
+                  <circle cx="372" cy="204" r="3"/>
+                  <circle cx="396" cy="132" r="3"/>
+                  <circle cx="444" cy="228" r="3"/>
+                  <circle cx="204" cy="132" r="3"/>
+                  <circle cx="132" cy="180" r="3"/>
+                  <circle cx="396" cy="252" r="3"/>
+                </g>
+
+                <circle cx="108" cy="276" r="9" class="marker-start"/>
+                <text x="108" y="276" text-anchor="middle" dominant-baseline="central" class="t-marker">S</text>
+                <circle cx="420" cy="108" r="9" class="marker-goal"/>
+                <text x="420" y="108" text-anchor="middle" dominant-baseline="central" class="t-marker">G</text>
+
+                <path class="path-glow draw" pathLength="1" d="M108 276V204H252V132H324V180H420V108"/>
+                <path class="path draw" pathLength="1" d="M108 276V204H252V132H324V180H420V108"/>
+
+                <g class="legend">
+                  <circle cx="78" cy="344" r="3" class="t-red-fill"/>
+                  <text x="88" y="348" class="t-dim">MINES</text>
+                  <rect x="150" y="338" width="10" height="10" fill="rgba(105,170,124,.25)" stroke="rgba(129,196,148,.6)" stroke-width="1"/>
+                  <text x="168" y="348" class="t-dim">GREEN</text>
+                  <line x1="228" y1="344" x2="248" y2="344" class="path-line"/>
+                  <text x="256" y="348" class="t-dim">PATH</text>
+                </g>
+
+                <g class="cmd-chips">
+                  <rect x="368" y="334" width="20" height="20" rx="2"/>
+                  <text x="378" y="344" text-anchor="middle" dominant-baseline="central" class="t-chip">U</text>
+                  <rect x="391" y="334" width="20" height="20" rx="2"/>
+                  <text x="401" y="344" text-anchor="middle" dominant-baseline="central" class="t-chip">D</text>
+                  <rect x="414" y="334" width="20" height="20" rx="2"/>
+                  <text x="424" y="344" text-anchor="middle" dominant-baseline="central" class="t-chip">L</text>
+                  <rect x="437" y="334" width="20" height="20" rx="2"/>
+                  <text x="447" y="344" text-anchor="middle" dominant-baseline="central" class="t-chip">R</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="plot-caption"><span>FIG. 02</span> 25 candidates · 10 s timeout · U/D/L/R commands</figcaption>
+          </figure>
+
+          <div class="feature-body reveal" style="--d:1">
+            <ul>
+              <li><strong>任务系统与部署</strong>：核心 ROS 2 节点与整机集成（CSV 航点、PX4 Offboard 状态机、自动起降、心跳失联保护），搭建 Gazebo SITL 并完成 Khadas VIM4 机载部署。</li>
+              <li><strong>定位与建图</strong>：赛场坐标系与 PX4 NED 标定转换、AprilTag + tf2 目标定位、TOF 测距定高与 RTK 定位；目标累积为占据栅格，支持边界容差与多机地图融合，输出栅格地图与热力图。</li>
+              <li><strong>规划与地面站</strong>：按官方评分公式枚举绿区宽度的评分感知加权 A*，输出 U / D / L / R 指令，经 UDP 回传与重试；独立开发 Android 地面站（Vosk 离线语音、Levenshtein 容错 + 二次确认、双图层地图、手机端重规划与评分复核）。</li>
+            </ul>
+          </div>
+
+          <footer class="feature-foot reveal" style="--d:2">
+            <ul class="tags">
+              <li>ROS 2</li>
+              <li>PX4</li>
+              <li>Gazebo SITL</li>
+              <li>AprilTag</li>
+              <li>tf2</li>
+              <li>RTK / TOF</li>
+              <li>Kotlin</li>
+              <li>Vosk</li>
+              <li>Khadas VIM4</li>
+            </ul>
+            <div class="feature-links">
+              <a class="text-link" href="https://iarc-thu.github.io/2026.github.io/" target="_blank" rel="noopener">队伍官网 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+              <a class="text-link" href="https://github.com/Yangyongyu0506/IARC2026_THU_GCS" target="_blank" rel="noopener">地面站源码 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- WarriorBot -->
+        <article class="feature" id="warrior">
+          <header class="feature-head reveal">
+            <p class="case-kicker"><span class="case-no">CASE 03</span><span class="case-sep">/</span><span>Humanoid RL</span></p>
+            <h3 class="feature-title">巴图鲁：用可导约束修正「投机步态」</h3>
+            <p class="feature-meta">
+              <span>机器人巴图鲁挑战赛</span>
+              <span class="meta-sep">·</span>
+              <span>人形机器人强化学习（Booster T1）</span>
+              <span class="meta-sep">·</span>
+              <span class="meta-date">2026.01</span>
+            </p>
+          </header>
+
+          <figure class="feature-visual reveal" style="--d:1">
+            <div class="plot">
+              <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="人形机器人步态示意：左右脚交替支撑与摆动，以及足间距、摆动高度、支撑时长与平滑约束">
+                <text x="24" y="30" class="t-dim">GAIT / LEFT × RIGHT</text>
+                <text x="496" y="30" text-anchor="end" class="t-dim">BOOSTER T1 · SPEED TRACKING</text>
+
+                <g class="pills">
+                  <rect x="24" y="52" width="100" height="24" rx="12"/>
+                  <text x="74" y="68" text-anchor="middle">FOOT SPACING</text>
+                  <rect x="132" y="52" width="100" height="24" rx="12"/>
+                  <text x="182" y="68" text-anchor="middle">SWING HEIGHT</text>
+                  <rect x="240" y="52" width="66" height="24" rx="12"/>
+                  <text x="273" y="68" text-anchor="middle">STANCE</text>
+                  <rect x="314" y="52" width="78" height="24" rx="12"/>
+                  <text x="353" y="68" text-anchor="middle">SMOOTH</text>
+                </g>
+
+                <g class="time-grid">
+                  <line x1="80" y1="104" x2="80" y2="260"/>
+                  <line x1="152" y1="104" x2="152" y2="260"/>
+                  <line x1="224" y1="104" x2="224" y2="260"/>
+                  <line x1="296" y1="104" x2="296" y2="260"/>
+                  <line x1="368" y1="104" x2="368" y2="260"/>
+                  <line x1="440" y1="104" x2="440" y2="260"/>
+                </g>
+
+                <text x="44" y="164" class="t-strong t-left">L</text>
+                <text x="44" y="234" class="t-strong t-blue">R</text>
+
+                <g class="gait-l">
+                  <rect class="stance" style="--gd:0" x="80" y="150" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:1" x="152" y="150" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:2" x="224" y="150" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:3" x="296" y="150" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:4" x="368" y="150" width="42" height="16" rx="2"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:0" d="M122 150Q137 122 152 150"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:1" d="M194 150Q209 122 224 150"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:2" d="M266 150Q281 122 296 150"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:3" d="M338 150Q353 122 368 150"/>
+                </g>
+
+                <g class="gait-r">
+                  <rect class="stance" style="--gd:0" x="116" y="220" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:1" x="188" y="220" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:2" x="260" y="220" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:3" x="332" y="220" width="42" height="16" rx="2"/>
+                  <rect class="stance" style="--gd:4" x="404" y="220" width="42" height="16" rx="2"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:0" d="M158 220Q173 192 188 220"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:1" d="M230 220Q245 192 260 220"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:2" d="M302 220Q317 192 332 220"/>
+                  <path class="gait-swing draw" pathLength="1" style="--gd:3" d="M374 220Q389 192 404 220"/>
+                </g>
+
+                <g class="axis">
+                  <line x1="80" y1="272" x2="440" y2="272"/>
+                  <line x1="80" y1="267" x2="80" y2="277"/>
+                  <line x1="152" y1="267" x2="152" y2="277"/>
+                  <line x1="224" y1="267" x2="224" y2="277"/>
+                  <line x1="296" y1="267" x2="296" y2="277"/>
+                  <line x1="368" y1="267" x2="368" y2="277"/>
+                  <line x1="440" y1="267" x2="440" y2="277"/>
+                </g>
+                <text x="80" y="294" class="t-dim">TIME</text>
+
+                <text x="24" y="324" class="t-dim">ISAAC LAB <tspan class="t-accent">→</tspan> TORCHSCRIPT <tspan class="t-accent">→</tspan> MUJOCO</text>
+                <text x="496" y="324" text-anchor="end" class="t-accent">SIM2SIM</text>
+              </svg>
+            </div>
+            <figcaption class="plot-caption"><span>FIG. 03</span> Isaac Lab → TorchScript → MuJoCo</figcaption>
+          </figure>
+
+          <div class="feature-body reveal" style="--d:1">
+            <ul>
+              <li><strong>训练管线</strong>：基于 Isaac Lab + rsl_rl 训练 Booster T1 的行走与速度跟踪（观测 / 动作映射、地形课程），以足间距、摆动高度、支撑时长与平滑项约束步态。</li>
+              <li><strong>策略修复与部署</strong>：把并腿、单腿主导、自干涉这类「投机最优解」改写为连续可导约束项，叠加镜像对称增强；TorchScript 策略接入 <code>booster_deploy</code>，经 MuJoCo sim2sim 验证。</li>
+            </ul>
+          </div>
+
+          <footer class="feature-foot reveal" style="--d:2">
+            <ul class="tags">
+              <li>Isaac Lab</li>
+              <li>rsl_rl</li>
+              <li>PPO</li>
+              <li>Booster T1</li>
+              <li>TorchScript</li>
+              <li>MuJoCo</li>
+            </ul>
+            <div class="feature-links">
+              <a class="text-link" href="https://github.com/Yangyongyu0506/WarriorBot/tree/yangy_RL" target="_blank" rel="noopener">yangy_RL <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+              <a class="text-link" href="https://github.com/Yangyongyu0506/WarriorBot/tree/yangy_deploy" target="_blank" rel="noopener">yangy_deploy <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+            </div>
+          </footer>
+        </article>
+
+        <!-- More work -->
+        <div class="more">
+          <div class="more-head reveal">
+            <div>
+              <p class="section-kicker"><span>More Work</span></p>
+              <h3 class="more-title">更多项目</h3>
+            </div>
+            <p class="more-note">竞赛、课程与周末实验。有些想法做完就开源了。</p>
+          </div>
+
+          <div class="mini-grid">
+            <article class="mini-card reveal" style="--d:0">
+              <p class="mini-meta">Side Project · Isaac Sim</p>
+              <h4 class="mini-title"><a href="https://github.com/Yangyongyu0506/openamr-isaac-sim" target="_blank" rel="noopener">OpenAMR 双臂仿真 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></h4>
+              <p>在 Isaac Sim 6 中跑通固定底盘 OpenAMR：双臂、转动夹爪与升降柱；配套 Python SDK 统一仿真 / 真机后端，Pinocchio 运动学与自碰撞检查，18 项离线测试通过。仿真抓放已验收，真机待测。</p>
+              <ul class="mini-tags"><li>Isaac Sim 6</li><li>OpenArm 2</li><li>Pinocchio</li></ul>
+            </article>
+
+            <article class="mini-card reveal" style="--d:1">
+              <p class="mini-meta">Side Project · Python / Rust</p>
+              <h4 class="mini-title"><a href="https://github.com/Yangyongyu0506/TankBot" target="_blank" rel="noopener">TankBot：机器人算法学习游戏 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></h4>
+              <p>面向机器人算法学习的 2D 编程游戏：玩家用 Python / NumPy 写感知、滤波、控制与导航，Rust / Rapier 负责权威物理，Godot 提供桌面界面；13 个关卡。</p>
+              <ul class="mini-tags"><li>Python / NumPy</li><li>Rust / Rapier</li><li>Godot</li></ul>
+            </article>
+
+            <article class="mini-card reveal" style="--d:2">
+              <p class="mini-meta">2025.09 · 队长 · 三等奖</p>
+              <h4 class="mini-title"><a href="https://github.com/Yangyongyu0506/XinDong_AlgorithmSimulation" target="_blank" rel="noopener">芯动计划：自研 2D 循迹仿真器 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></h4>
+              <p>俯视赛道 + 梯形视野 + 透视变换生成「车载画面」，实时渲染位姿与相机画面；用 ctypes 加载 C 循迹算法，上位机闭环调试后可原样移植实车。</p>
+              <ul class="mini-tags"><li>Python</li><li>OpenCV</li><li>ctypes / C</li></ul>
+            </article>
+
+            <article class="mini-card reveal" style="--d:3">
+              <p class="mini-meta">2025.06 — 2025.10 · 竞赛</p>
+              <h4 class="mini-title">CUADC：YOLOv8-OBB 视觉识别</h4>
+              <p>自动化爬虫拉取开放平台背景图，OpenCV 把小标靶与背景合成为训练图与标签，基于 YOLOv8-OBB 在合成数据上预训练。</p>
+              <ul class="mini-tags"><li>OpenCV</li><li>YOLOv8-OBB</li><li>数据合成</li></ul>
+            </article>
+          </div>
+
+          <p class="more-repos reveal">
+            其他仓库：<a href="https://github.com/Yangyongyu0506/YEmbeddedLib" target="_blank" rel="noopener">YEmbeddedLib</a>（MCU 传感器驱动）
+            <span class="dot-sep">·</span>
+            <a href="https://github.com/Yangyongyu0506/Pyrraria" target="_blank" rel="noopener">Pyrraria</a>（Python 沙盒）
+            <span class="dot-sep">·</span>
+            <a href="https://github.com/Yangyongyu0506?tab=repositories" target="_blank" rel="noopener">全部 GitHub 仓库 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Open Source ================= -->
+    <section class="section" id="open-source">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span class="idx">03</span><span class="slash">/</span><span>Open Source</span></p>
+          <div class="section-head-row">
+            <h2>开源与协作</h2>
+            <p class="section-lead">在别人的代码里修问题，也把自己的项目开源出来。</p>
+          </div>
+        </header>
+
+        <div class="os-grid">
+          <article class="pr-card reveal">
+            <div class="pr-top">
+              <span class="pr-repo">
+                <svg class="icon icon-github" aria-hidden="true"><use href="#i-github"></use></svg>
+                ros-perception / image_pipeline
+              </span>
+              <span class="pr-status"><span class="status-dot" aria-hidden="true"></span>PR #1264 · 审阅中</span>
+            </div>
+            <h3 class="pr-title">camera_calibration：参数化 Qt 界面与 ChArUco 兼容适配</h3>
+            <p class="pr-desc">
+              适配新版 OpenCV API 的 ChArUco 标定流程，在 ROS 2 Lyrical / Python 3.14 上完成验证；同时把标定界面重构为参数驱动，保留原有 CLI 与工作流。
+            </p>
+            <div class="pr-diff">
+              <div class="diff-nums">
+                <span class="diff-add">+4,637</span>
+                <span class="diff-del">−2,107</span>
+              </div>
+              <div class="diff-bar" role="img" aria-label="新增 4,637 行，删除 2,107 行">
+                <span class="diff-bar-add"></span>
+                <span class="diff-bar-del"></span>
+              </div>
+            </div>
+            <ul class="pr-facts">
+              <li><span class="k">FILES</span><span class="v">122</span></li>
+              <li><span class="k">TESTS</span><span class="v">29 <small>本地</small></span></li>
+              <li><span class="k">STATUS</span><span class="v">Open</span></li>
+            </ul>
+            <div class="pr-foot">
+              <a class="btn btn-sm btn-line" href="https://github.com/ros-perception/image_pipeline/pull/1264" target="_blank" rel="noopener">
+                <span>查看 PR</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+              <span class="pr-note">本地验证通过，等待上游 review。</span>
+            </div>
+          </article>
+
+          <div class="os-side">
+            <article class="org-card reveal" style="--d:1">
+              <div class="org-head">
+                <span class="org-mark" aria-hidden="true">IA</span>
+                <div>
+                  <h3>IARC-THU</h3>
+                  <p class="org-role">创建者 · 维护者</p>
+                </div>
+              </div>
+              <p>创建 IARC-THU 组织，并维护 2026 赛季队伍官网，记录 THU Aerial Robotics Team 的 Mission 10 工作。</p>
+              <div class="org-links">
+                <a class="text-link" href="https://github.com/IARC-THU" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+                <a class="text-link" href="https://iarc-thu.github.io/2026.github.io/" target="_blank" rel="noopener">队伍官网 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+              </div>
+            </article>
+
+            <article class="org-card reveal" style="--d:2">
+              <div class="org-head">
+                <span class="org-mark" aria-hidden="true">TF</span>
+                <div>
+                  <h3>tinkerfuroc</h3>
+                  <p class="org-role">成员</p>
+                </div>
+              </div>
+              <p>RoboCup@Home 参赛队 Tinker@FuRoC 的开源组织，持续维护比赛系统与工具。</p>
+              <div class="org-links">
+                <a class="text-link" href="https://github.com/tinkerfuroc" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+                <a class="text-link" href="https://tinkerfuroc.github.io/" target="_blank" rel="noopener">队伍主页 <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <a class="github-strip reveal" href="https://github.com/Yangyongyu0506" target="_blank" rel="noopener">
+          <span class="gh-icon"><svg class="icon icon-github" aria-hidden="true"><use href="#i-github"></use></svg></span>
+          <span class="gh-main">
+            <span class="gh-label">GitHub</span>
+            <span class="gh-name">@Yangyongyu0506</span>
+          </span>
+          <span class="gh-meta">25+ 个公开仓库 · 机器人、嵌入式与工具实验</span>
+          <svg class="icon gh-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= Experience ================= -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span class="idx">04</span><span class="slash">/</span><span>Experience</span></p>
+          <div class="section-head-row">
+            <h2>实践经历</h2>
+            <p class="section-lead">在校外继续做实机强化学习与多机系统，把算法推进到真实设备上。</p>
+          </div>
+        </header>
+
+        <div class="exp-grid">
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <span class="exp-date">至今</span>
+              <span class="exp-tag">志愿者</span>
+            </div>
+            <h3 class="exp-org">北京厘清智能有限公司</h3>
+            <p class="exp-role">实机强化学习与 VLA 策略后训练</p>
+            <p class="exp-text">基于 <a class="inline-link" href="https://github.com/MINT-SJTU/Evo-RL" target="_blank" rel="noopener">Evo-RL</a> 复现实机 RL 流程（价值函数 → 策略 → 闭环 rollout），参与 VLA 策略后训练与微调。</p>
+          </article>
+          <article class="exp-card reveal" style="--d:1">
+            <div class="exp-top">
+              <span class="exp-date">2026.07 — 2026.08</span>
+              <span class="exp-tag">实习生</span>
+            </div>
+            <h3 class="exp-org">天津昊晨科技有限公司</h3>
+            <p class="exp-role">无人机编队、探测与回传算法开发</p>
+            <p class="exp-text">基于 PX4 开发无人机多机协同区域探索、路径规划与数据回传算法，参与编队开发。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Stack ================= -->
+    <section class="section" id="stack">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span class="idx">05</span><span class="slash">/</span><span>Stack</span></p>
+          <div class="section-head-row">
+            <h2>技术能力</h2>
+            <p class="section-lead">能上机械臂，也能下到 MCU；从 ROS 2 到 Isaac Lab，习惯把整条链路自己接起来。</p>
+          </div>
+        </header>
+
+        <dl class="stack-list">
+          <div class="stack-row reveal">
+            <dt>编程与系统</dt>
+            <dd>
+              <span class="chip">Python</span>
+              <span class="chip">C++17</span>
+              <span class="chip">C</span>
+              <span class="chip">Kotlin (Android)</span>
+              <span class="chip">Linux</span>
+              <span class="chip">Git</span>
+              <span class="chip">CMake</span>
+              <span class="chip">Docker</span>
+            </dd>
+          </div>
+          <div class="stack-row reveal" style="--d:1">
+            <dt>机器人操作</dt>
+            <dd>
+              <span class="chip">xArm7 SDK</span>
+              <span class="chip">cuRobo</span>
+              <span class="chip">GraspGen</span>
+              <span class="chip">RealSense RGB-D</span>
+              <span class="chip">IK / 笛卡尔控制</span>
+            </dd>
+          </div>
+          <div class="stack-row reveal" style="--d:2">
+            <dt>机器人系统</dt>
+            <dd>
+              <span class="chip">ROS 2</span>
+              <span class="chip">MCP 工具服务</span>
+              <span class="chip">PX4 + uXRCE-DDS</span>
+              <span class="chip">Gazebo / PX4 SITL</span>
+              <span class="chip">Khadas VIM4 部署</span>
+            </dd>
+          </div>
+          <div class="stack-row reveal" style="--d:3">
+            <dt>学习与控制</dt>
+            <dd>
+              <span class="chip">Isaac Lab</span>
+              <span class="chip">rsl_rl (PPO)</span>
+              <span class="chip">奖励 / 课程设计</span>
+              <span class="chip">TorchScript</span>
+              <span class="chip">MuJoCo</span>
+              <span class="chip">PyTorch</span>
+              <span class="chip">YOLOv8-OBB</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="contact-glow"></div>
+      </div>
+      <div class="container contact-inner">
+        <header class="contact-head">
+          <p class="section-kicker"><span class="idx">06</span><span class="slash">/</span><span>Contact</span></p>
+          <h2 id="contact-title">让下一个想法<br>真的动起来。</h2>
+          <p class="contact-lead">实习、研究合作、开源协作，或者只是想聊聊机器人，都欢迎来信。</p>
+        </header>
+
+        <div class="contact-email-row reveal">
+          <a class="email-link" href="mailto:yang-yy24@mails.tsinghua.edu.cn">yang-yy24@mails.tsinghua.edu.cn</a>
+          <button class="copy-btn" id="copy-email" type="button" data-email="yang-yy24@mails.tsinghua.edu.cn" aria-label="复制邮箱地址" title="复制邮箱地址">
+            <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+            <svg class="icon icon-copied" aria-hidden="true"><use href="#i-check"></use></svg>
+          </button>
+        </div>
+
+        <div class="contact-links reveal" style="--d:1">
+          <a href="https://github.com/Yangyongyu0506" target="_blank" rel="noopener">
+            <svg class="icon icon-github" aria-hidden="true"><use href="#i-github"></use></svg>
+            GitHub
+          </a>
+          <a href="assets/files/yangyongyu-resume-zh.pdf" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            简历 PDF
+          </a>
+          <a href="https://iarc-thu.github.io/2026.github.io/" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            队伍官网
+          </a>
+          <a href="https://github.com/Yangyongyu0506/yangyongyu0506.github.io" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            本站源码
+          </a>
+        </div>
+
+        <footer class="contact-footer">
+          <p>© 2026 杨涌玉 · 北京 · 清华园</p>
+          <p class="footer-note">HTML / CSS / JS 手写，字体自托管 · <a href="#top">回到顶部 ↑</a></p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-top"></use></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
