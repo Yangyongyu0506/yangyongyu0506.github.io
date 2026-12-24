@@ -301,6 +301,11 @@ button { font: inherit; color: inherit; }
   color: var(--hero-ink);
   border-bottom: 1px solid transparent;
   transition: background-color .35s var(--ease), color .3s, border-color .35s, backdrop-filter .35s;
+  --lang-bg: #191a1e;
+  --lang-ink: var(--hero-ink);
+  --lang-line: rgba(244, 239, 228, .16);
+  --lang-hover: rgba(255, 255, 255, .06);
+  --lang-current: #ff8152;
 }
 .site-header.is-scrolled,
 body.nav-open .site-header {
@@ -309,6 +314,11 @@ body.nav-open .site-header {
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
+  --lang-bg: var(--surface);
+  --lang-ink: var(--ink);
+  --lang-line: var(--line);
+  --lang-hover: var(--paper);
+  --lang-current: var(--accent-text);
 }
 
 .header-inner {
@@ -380,6 +390,81 @@ body.nav-open .site-header {
   align-items: center;
   gap: 8px;
 }
+.lang-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lang-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color .25s, border-color .25s;
+}
+.lang-button .icon { width: 15px; height: 15px; }
+.lang-button .lang-chevron { width: 12px; height: 12px; opacity: .6; }
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: .06em;
+}
+.site-header:not(.is-scrolled) .lang-button:hover { background: rgba(244, 239, 228, .09); }
+.site-header.is-scrolled .lang-button:hover,
+body.nav-open .site-header .lang-button:hover { background: var(--surface); }
+.lang-button[aria-expanded="true"] { border-color: var(--lang-line); }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 130;
+  min-width: 164px;
+  padding: 6px;
+  border: 1px solid var(--lang-line);
+  border-radius: 4px;
+  background: var(--lang-bg);
+  color: var(--lang-ink);
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, .65);
+}
+.lang-menu[hidden] { display: none; }
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.lang-menu button:hover { background: var(--lang-hover); }
+.lang-menu button[aria-current="true"] { color: var(--lang-current); }
+.lang-menu button[aria-current="true"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .icon-btn {
   display: grid;
   place-items: center;
@@ -460,7 +545,7 @@ body.nav-open .site-header .icon-btn:hover { background: var(--surface); }
   font-size: 16px;
   color: var(--ink);
 }
-.mobile-nav-links a span {
+.mobile-nav-links a .mnum {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: .08em;
@@ -661,6 +746,45 @@ body.nav-open { overflow: hidden; }
   font-size: 14px;
   line-height: 1.9;
   color: rgba(244, 239, 228, .64);
+}
+
+/* English / German copy is longer than the Chinese source; give it a
+   slightly tighter measure and leading so the hero summary still fits. */
+html[lang="en"] .hero-lede,
+html[lang="de"] .hero-lede {
+  max-width: 30em;
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.6;
+}
+html[lang="en"] .hero-desc,
+html[lang="de"] .hero-desc {
+  max-width: 44em;
+  font-size: 13px;
+  line-height: 1.8;
+}
+html[lang="de"] .hero-lede {
+  max-width: 32em;
+  font-size: clamp(18px, 1.45vw, 19px);
+  line-height: 1.55;
+}
+html[lang="de"] .hero-desc {
+  max-width: 48em;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+/* Long German compounds must not widen the mobile layout viewport. */
+.section-head h2,
+.research-card h3,
+.feature-title,
+.mini-title,
+.pr-title,
+.exp-org,
+.more-title,
+.contact-head h2,
+.facts dd {
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .hero-actions {
@@ -1773,6 +1897,39 @@ code {
 }
 .footer-note a:hover { color: var(--accent); border-color: var(--accent); }
 
+/* ---------- Language pending / 404 language ---------- */
+html[data-lang-pending] body { visibility: hidden; }
+
+.nf-lang {
+  position: fixed;
+  top: 26px;
+  right: 26px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(244, 239, 228, .16);
+  border-radius: 4px;
+  background: rgba(17, 18, 20, .68);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.nf-lang button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(244, 239, 228, .58);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s, background-color .2s;
+}
+.nf-lang button:hover { color: var(--hero-ink); background: rgba(255, 255, 255, .06); }
+.nf-lang button[aria-current="true"] { color: #ff8152; }
+
 /* ---------- 404 ---------- */
 .nf {
   position: relative;
@@ -1946,6 +2103,7 @@ code {
 }
 
 @media (max-width: 680px) {
+  .nf-lang { top: 16px; right: 16px; }
   .mini-grid { grid-template-columns: minmax(0, 1fr); }
   .header-resume { display: none; }
   .emb-row {
@@ -1976,6 +2134,8 @@ code {
 }
 
 @media (max-width: 420px) {
+  .lang-button { padding: 0 5px; gap: 4px; }
+  .lang-button .lang-chevron { display: none; }
   .section-head h2 { font-size: 34px; }
   .hero-name { font-size: clamp(58px, 18vw, 84px); }
   .hero-roles { font-size: 12px; }

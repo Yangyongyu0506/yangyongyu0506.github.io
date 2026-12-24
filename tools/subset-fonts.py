@@ -29,6 +29,8 @@ SOURCES = [
     "index.html",
     "404.html",
     "assets/js/main.js",
+    "assets/js/i18n.js",
+    "assets/js/i18n-data.js",
     "assets/css/style.css",
     "tools/og.html",
 ]
@@ -44,7 +46,10 @@ SAFETY = (
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     "abcdefghijklmnopqrstuvwxyz"
     " .,:;!?()[]{}<>+-—–…·•/\\|&%#@*=~^_'\"`$"
-    "→←↑↓↗↘「」『』（）【】《》、，。：；？！“”‘’／×÷≤≥±°"
+    "→←↑↓↗↘「」『』（）【】《》、，。：；？！“”‘’„‚／×÷≤≥±°"
+    "äöüßÄÖÜẞ"
+    "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ"
+    "àáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ"
 )
 
 

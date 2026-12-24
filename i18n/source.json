@@ -1,0 +1,1273 @@
+{
+  "description": "Chinese source strings for the trilingual homepage. Translate each zh value into natural, idiomatic English and German for an academic robotics portfolio.",
+  "notes": {
+    "ui.lang.change": "Keep the {code} placeholder; it is replaced with 中 / EN / DE. Put the code outside ASCII parentheses (e.g. \"Change language: {code}\" / \"Sprache wechseln: {code}\") so the accessible name contains the visible language code.",
+    "ui.theme.toDark": "JavaScript UI string",
+    "ui.theme.toLight": "JavaScript UI string",
+    "ui.menu.open": "JavaScript UI string",
+    "ui.menu.close": "JavaScript UI string",
+    "ui.copy.done": "JavaScript UI string",
+    "ui.copy.failed": "JavaScript UI string",
+    "meta.ogLocale": "Locale code only: en_US for English, de_DE for German (zh_CN is the source).",
+    "competition.baturu": "Official Chinese competition name 机器人巴图鲁挑战赛; use \"Baturu Robot Challenge\" (EN) / \"Baturu-Roboter-Challenge\" (DE).",
+    "tinker.meta.team": "清华大学 Tinker 队（FuRoC） = Tsinghua University Tinker Team (FuRoC).",
+    "research.card2.foot": "巴图鲁挑战赛 = Baturu Robot Challenge.",
+    "more.mini3.meta": "芯动计划 = Xindong Program; 队长 = team lead; 三等奖 = third prize.",
+    "more.mini4.meta": "CUADC; 竞赛 = competition.",
+    "more.mini4.tag": "数据合成 = data synthesis.",
+    "exp1.org": "北京厘清智能有限公司 = Beijing Liqing Intelligence Co., Ltd.",
+    "exp2.org": "天津昊晨科技有限公司 = Tianjin Haochen Technology Co., Ltd.",
+    "action.downloadResume": "The linked CV PDF is currently Chinese; EN/DE may label it \"Download CV (Chinese)\" / \"Lebenslauf (Chinesisch)\".",
+    "action.downloadResumePdf": "The linked CV PDF is currently Chinese; EN/DE may mention \"Chinese PDF\".",
+    "contact.cv": "The linked CV PDF is currently Chinese; EN/DE may mention \"Chinese PDF\".",
+    "resume.short": "Header button; keep it short: CV / CV.",
+    "warrior.title": "「投机步态」 = reward-hacking / speculative gait; the title says \"Baturu: fixing reward-hacking gaits with differentiable constraints\".",
+    "hero.panel.flow": "Keep the <i aria-hidden=\"true\">→</i> arrows; translate the four labels.",
+    "hero.lede": "Preserve or reposition <br class=\"lede-br\"> naturally for EN/DE.",
+    "contact.title": "Preserve the line break (<br>) if it reads naturally.",
+    "exp1.text": "Preserve the Evo-RL <a ...> link markup and href exactly.",
+    "ui.lang.menu": "Visible language menu options are native names (中文 / English / Deutsch) and are not translated.",
+    "more.mini3.title": "芯动计划 = Xindong Program; 循迹仿真器 = line-following simulator."
+  },
+  "keys": {
+    "action.copyEmail": {
+      "zh": "复制邮箱地址",
+      "type": "attribute",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "button",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "action.downloadResume": {
+      "zh": "下载简历",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "action.downloadResumePdf": {
+      "zh": "下载简历 PDF",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "action.toTop": {
+      "zh": "回到顶部",
+      "type": "attribute",
+      "page": "index page",
+      "context": "page",
+      "tag": "button",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "action.viewProject": {
+      "zh": "查看项目",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "competition.baturu": {
+      "zh": "机器人巴图鲁挑战赛",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "contact.cv": {
+      "zh": "简历 PDF",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "contact.footer.locations": {
+      "zh": "© 2026 杨涌玉 · 北京 · 清华园",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "contact.footer.note": {
+      "zh": "HTML / CSS / JS 手写，字体自托管",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "contact.footer.top": {
+      "zh": "回到顶部 ↑",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "contact.lead": {
+      "zh": "实习、研究合作、开源协作，或者只是想聊聊机器人，都欢迎来信。",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "contact.title": {
+      "zh": "让下一个想法<br/>真的动起来。",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "h2",
+      "hasHtml": true
+    },
+    "exp.lead": {
+      "zh": "在校外继续做实机强化学习与多机系统，把算法推进到真实设备上。",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "exp.title": {
+      "zh": "实践经历",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "h2",
+      "hasHtml": false
+    },
+    "exp1.date": {
+      "zh": "至今",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "exp1.org": {
+      "zh": "北京厘清智能有限公司",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "exp1.role": {
+      "zh": "实机强化学习与 VLA 策略后训练",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "exp1.tag": {
+      "zh": "志愿者",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "exp1.text": {
+      "zh": "基于 <a class=\"inline-link\" href=\"https://github.com/MINT-SJTU/Evo-RL\" rel=\"noopener\" target=\"_blank\">Evo-RL</a> 复现实机 RL 流程（价值函数 → 策略 → 闭环 rollout），参与 VLA 策略后训练与微调。",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "p",
+      "hasHtml": true
+    },
+    "exp2.org": {
+      "zh": "天津昊晨科技有限公司",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "exp2.role": {
+      "zh": "无人机编队、探测与回传算法开发",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "exp2.tag": {
+      "zh": "实习生",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "exp2.text": {
+      "zh": "基于 PX4 开发无人机多机协同区域探索、路径规划与数据回传算法，参与编队开发。",
+      "type": "element",
+      "page": "index page",
+      "context": "experience section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "facts.education.label": {
+      "zh": "教育",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "dt",
+      "hasHtml": false
+    },
+    "facts.education.value": {
+      "zh": "清华大学 · 自动化系 · 本科（大三）",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "dd",
+      "hasHtml": false
+    },
+    "facts.location.label": {
+      "zh": "所在地",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "dt",
+      "hasHtml": false
+    },
+    "facts.location.value": {
+      "zh": "北京 · 清华园",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "dd",
+      "hasHtml": false
+    },
+    "hero.desc": {
+      "zh": "清华大学自动化系本科在读（大三）。目前在 Tinker@FuRoC 操作组，把机械臂抓取链路从 ROS 2 Action 迁移到面向 Agent 的 MCP 服务；曾任 IARC Mission 10 队长。",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "hero.eyebrow.school": {
+      "zh": "清华大学 · 自动化系",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "hero.lede": {
+      "zh": "我在机械臂、人形与无人机上做同一件事：<br class=\"lede-br\"/>让感知、决策与控制连成一条能在真实世界跑通的链路。",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "p",
+      "hasHtml": true
+    },
+    "hero.panel.aria": {
+      "zh": "三种机器人形态",
+      "type": "attribute",
+      "page": "index page",
+      "context": "hero",
+      "tag": "aside",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "hero.panel.arm": {
+      "zh": "机械臂",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "strong",
+      "hasHtml": false
+    },
+    "hero.panel.drone": {
+      "zh": "无人机",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "strong",
+      "hasHtml": false
+    },
+    "hero.panel.flow": {
+      "zh": "感知 <i aria-hidden=\"true\">→</i> 决策 <i aria-hidden=\"true\">→</i> 控制 <i aria-hidden=\"true\">→</i> 验证",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "span",
+      "hasHtml": true
+    },
+    "hero.panel.humanoid": {
+      "zh": "人形",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "strong",
+      "hasHtml": false
+    },
+    "hero.panel.three": {
+      "zh": "三种形态",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "hero.roles": {
+      "zh": "机器人操作<span class=\"role-sep\">/</span>人形机器人强化学习<span class=\"role-sep\">/</span>多机自主系统",
+      "type": "element",
+      "page": "index page",
+      "context": "hero",
+      "tag": "p",
+      "hasHtml": true
+    },
+    "home.return": {
+      "zh": "返回首页",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "iarc.b1": {
+      "zh": "<strong>任务系统与部署</strong>：核心 ROS 2 节点与整机集成（CSV 航点、PX4 Offboard 状态机、自动起降、心跳失联保护），搭建 Gazebo SITL 并完成 Khadas VIM4 机载部署。",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "iarc.b2": {
+      "zh": "<strong>定位与建图</strong>：赛场坐标系与 PX4 NED 标定转换、AprilTag + tf2 目标定位、TOF 测距定高与 RTK 定位；目标累积为占据栅格，支持边界容差与多机地图融合，输出栅格地图与热力图。",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "iarc.b3": {
+      "zh": "<strong>规划与地面站</strong>：按官方评分公式枚举绿区宽度的评分感知加权 A*，输出 U / D / L / R 指令，经 UDP 回传与重试；独立开发 Android 地面站（Vosk 离线语音、Levenshtein 容错 + 二次确认、双图层地图、手机端重规划与评分复核）。",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "iarc.figure.aria": {
+      "zh": "评分感知路径规划示意：在地雷栅格中绕过危险区域，穿过绿区到达目标",
+      "type": "attribute",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "svg",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "iarc.meta.role": {
+      "zh": "队长",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "iarc.meta.team": {
+      "zh": "国际空中机器人大赛 Mission 10",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "iarc.title": {
+      "zh": "IARC：在雷区里，让无人机自己<span class=\"nowrap\">规划</span>、飞行与回报",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "h3",
+      "hasHtml": true
+    },
+    "link.gcsSource": {
+      "zh": "地面站源码",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "link.siteSource": {
+      "zh": "本站源码",
+      "type": "element",
+      "page": "index page",
+      "context": "contact section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "link.teamHome": {
+      "zh": "队伍主页",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "link.teamSite": {
+      "zh": "队伍官网",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "meta.description": {
+      "zh": "清华大学自动化系本科生杨涌玉的个人主页：机器人操作、人形机器人强化学习与多机自主系统。Tinker@FuRoC 操作组、IARC Mission 10 队长、机器人巴图鲁挑战赛。",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "meta.ogDescription": {
+      "zh": "清华大学自动化系本科生。做机器人操作、人形机器人强化学习与多机自主系统，把感知、决策与控制连成能在真实世界里跑通的链路。",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "meta.ogLocale": {
+      "zh": "zh_CN",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "meta.ogTitle": {
+      "zh": "杨涌玉 Yongyu Yang — 具身智能与机器人系统",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "meta.title": {
+      "zh": "杨涌玉 Yongyu Yang — 机器人操作 · 人形机器人强化学习 · 多机自主系统",
+      "type": "element",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "title",
+      "hasHtml": false
+    },
+    "meta.twitterDescription": {
+      "zh": "清华大学自动化系本科生。机器人操作、人形机器人强化学习与多机自主系统。",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "meta.twitterTitle": {
+      "zh": "杨涌玉 Yongyu Yang — 具身智能与机器人系统",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "mobile.nav.aria": {
+      "zh": "移动端导航",
+      "type": "attribute",
+      "page": "index page",
+      "context": "page",
+      "tag": "nav",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "mobile.nav.contact": {
+      "zh": "联系",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.email": {
+      "zh": "邮件",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.experience": {
+      "zh": "实践经历",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.note": {
+      "zh": "机器人操作 · 人形机器人强化学习 · 多机自主系统",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.open": {
+      "zh": "开源与协作",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.research": {
+      "zh": "研究方向",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.stack": {
+      "zh": "技术能力",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.work": {
+      "zh": "项目经历",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.mini1.body": {
+      "zh": "在 Isaac Sim 6 中跑通固定底盘 OpenAMR：双臂、转动夹爪与升降柱；配套 Python SDK 统一仿真 / 真机后端，Pinocchio 运动学与自碰撞检查，18 项离线测试通过。仿真抓放已验收，真机待测。",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.mini1.title": {
+      "zh": "OpenAMR 双臂仿真",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.mini2.body": {
+      "zh": "面向机器人算法学习的 2D 编程游戏：玩家用 Python / NumPy 写感知、滤波、控制与导航，Rust / Rapier 负责权威物理，Godot 提供桌面界面；13 个关卡。",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.mini2.title": {
+      "zh": "TankBot：机器人算法学习游戏",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.mini3.body": {
+      "zh": "俯视赛道 + 梯形视野 + 透视变换生成「车载画面」，实时渲染位姿与相机画面；用 ctypes 加载 C 循迹算法，上位机闭环调试后可原样移植实车。",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.mini3.meta": {
+      "zh": "2025.09 · 队长 · 三等奖",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.mini3.title": {
+      "zh": "芯动计划：自研 2D 循迹仿真器",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.mini4.body": {
+      "zh": "自动化爬虫拉取开放平台背景图，OpenCV 把小标靶与背景合成为训练图与标签，基于 YOLOv8-OBB 在合成数据上预训练。",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.mini4.meta": {
+      "zh": "2025.06 — 2025.10 · 竞赛",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.mini4.tag": {
+      "zh": "数据合成",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "li",
+      "hasHtml": false
+    },
+    "more.mini4.title": {
+      "zh": "CUADC：YOLOv8-OBB 视觉识别",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "h4",
+      "hasHtml": false
+    },
+    "more.note": {
+      "zh": "竞赛、课程与周末实验。有些想法做完就开源了。",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "more.repos.all": {
+      "zh": "全部 GitHub 仓库",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.repos.embedded": {
+      "zh": "（MCU 传感器驱动）",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.repos.label": {
+      "zh": "其他仓库：",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.repos.pyrraria": {
+      "zh": "（Python 沙盒）",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "more.title": {
+      "zh": "更多项目",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "nav.aria": {
+      "zh": "主要导航",
+      "type": "attribute",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "nav",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "nav.contact": {
+      "zh": "联系",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "nav.experience": {
+      "zh": "经历",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "nav.open": {
+      "zh": "开源",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "nav.research": {
+      "zh": "研究",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "nav.stack": {
+      "zh": "能力",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "nav.work": {
+      "zh": "项目",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "notfound.h1": {
+      "zh": "这里什么也没有。",
+      "type": "element",
+      "page": "404 page",
+      "context": "404 page",
+      "tag": "h1",
+      "hasHtml": false
+    },
+    "notfound.home": {
+      "zh": "回到首页",
+      "type": "element",
+      "page": "404 page",
+      "context": "404 page",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "notfound.text": {
+      "zh": "页面可能已经移动，或者从未存在过。",
+      "type": "element",
+      "page": "404 page",
+      "context": "404 page",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "notfound.title": {
+      "zh": "404 · 杨涌玉",
+      "type": "element",
+      "page": "404 page",
+      "context": "head metadata",
+      "tag": "title",
+      "hasHtml": false
+    },
+    "os.gh.meta": {
+      "zh": "25+ 个公开仓库 · 机器人、嵌入式与工具实验",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "os.lead": {
+      "zh": "在别人的代码里修问题，也把自己的项目开源出来。",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "os.org1.body": {
+      "zh": "创建 IARC-THU 组织，并维护 2026 赛季队伍官网，记录 THU Aerial Robotics Team 的 Mission 10 工作。",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "os.org1.role": {
+      "zh": "创建者 · 维护者",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "os.org2.body": {
+      "zh": "RoboCup@Home 参赛队 Tinker@FuRoC 的开源组织，持续维护比赛系统与工具。",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "os.org2.role": {
+      "zh": "成员",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "os.pr.button": {
+      "zh": "查看 PR",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "os.pr.desc": {
+      "zh": "适配新版 OpenCV API 的 ChArUco 标定流程，在 ROS 2 Lyrical / Python 3.14 上完成验证；同时把标定界面重构为参数驱动，保留原有 CLI 与工作流。",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "os.pr.diffAria": {
+      "zh": "新增 4,637 行，删除 2,107 行",
+      "type": "attribute",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "div",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "os.pr.local": {
+      "zh": "本地",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "small",
+      "hasHtml": false
+    },
+    "os.pr.note": {
+      "zh": "本地验证通过，等待上游 review。",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "os.pr.openStatus": {
+      "zh": "Open",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "os.pr.status": {
+      "zh": "审阅中",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "os.pr.title": {
+      "zh": "camera_calibration：参数化 Qt 界面与 ChArUco 兼容适配",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "os.title": {
+      "zh": "开源与协作",
+      "type": "element",
+      "page": "index page",
+      "context": "open-source section",
+      "tag": "h2",
+      "hasHtml": false
+    },
+    "research.card1.body": {
+      "zh": "抓取生成、运动规划、执行安全与失败恢复；把机器人<span class=\"nowrap\">能力</span>封装成 Agent 可调用的技能接口。",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "p",
+      "hasHtml": true
+    },
+    "research.card1.title": {
+      "zh": "机器人操作与具身技能",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "research.card2.body": {
+      "zh": "Isaac Lab 训练管线、奖励与步态设计、sim2real 部署与失效分析。",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "research.card2.foot": {
+      "zh": "巴图鲁挑战赛 · Booster T1",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "research.card2.title": {
+      "zh": "人形机器人强化学习",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "research.card3.body": {
+      "zh": "ROS 2 + PX4 任务栈、定位与建图、评分感知路径规划及人机交互地面站。",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "research.card3.foot": {
+      "zh": "IARC Mission 10 · 队长",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "research.card3.title": {
+      "zh": "多机自主系统",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "research.lead": {
+      "zh": "三条线，一个共同的问题：让机器人从「能运行」走到「能可靠地完成任务」。",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "research.title": {
+      "zh": "研究方向",
+      "type": "element",
+      "page": "index page",
+      "context": "research section",
+      "tag": "h2",
+      "hasHtml": false
+    },
+    "resume.short": {
+      "zh": "简历",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "skip": {
+      "zh": "跳到主要内容",
+      "type": "element",
+      "page": "index page",
+      "context": "page",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "stack.chip.cartesian": {
+      "zh": "IK / 笛卡尔控制",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "stack.chip.curriculum": {
+      "zh": "奖励 / 课程设计",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "stack.chip.khadas": {
+      "zh": "Khadas VIM4 部署",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "stack.chip.mcp": {
+      "zh": "MCP 工具服务",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "stack.lead": {
+      "zh": "能上机械臂，也能下到 MCU；从 ROS 2 到 Isaac Lab，习惯把整条链路自己接起来。",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "stack.row1.label": {
+      "zh": "编程与系统",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "dt",
+      "hasHtml": false
+    },
+    "stack.row2.label": {
+      "zh": "机器人操作",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "dt",
+      "hasHtml": false
+    },
+    "stack.row3.label": {
+      "zh": "机器人系统",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "dt",
+      "hasHtml": false
+    },
+    "stack.row4.label": {
+      "zh": "学习与控制",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "dt",
+      "hasHtml": false
+    },
+    "stack.title": {
+      "zh": "技术能力",
+      "type": "element",
+      "page": "index page",
+      "context": "stack section",
+      "tag": "h2",
+      "hasHtml": false
+    },
+    "tinker.b1": {
+      "zh": "<strong>抓取链路 MCP 化</strong>：把抓取链路从 ROS 2 Action 重构为面向 Agent 的 MCP 服务，直连 xArm7 SDK、cuRobo、GraspGen 与 RealSense；提供 <code>arm</code> / <code>camera</code> 两个 Streamable HTTP 端点与 <strong class=\"nowrap\">25 个工具</strong>（16 机械臂 + 9 视觉），Agent 可编排「看—选—抓—放」。",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "tinker.b2": {
+      "zh": "<strong>执行安全</strong>：<code>job_id</code> + <code>plan_id</code> 两阶段执行、execution lease 串行化准入；计划 <strong>120 s</strong> 过期、<span class=\"nowrap\">执行前</span>重校验状态与碰撞、stop 锁存，并按错误类型区分「可切换候选」与「立即停机」。",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "tinker.b3": {
+      "zh": "<strong>位姿示教</strong>：C++ WebGUI + Three.js 拖拽末端执行器做 CPU IK 预览，导出 YAML 位姿库，与 MCP <code>move_to_saved_pose</code> 及同名 ROS 2 action server 打通。",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "tinker.figure.aria": {
+      "zh": "MCP 工具矩阵示意：16 个机械臂工具与 9 个视觉工具，共 25 个工具",
+      "type": "attribute",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "svg",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "tinker.meta.date": {
+      "zh": "2026.03 — 至今",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "tinker.meta.role": {
+      "zh": "操作组成员",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "tinker.meta.team": {
+      "zh": "清华大学 Tinker 队（FuRoC）",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "tinker.title": {
+      "zh": "Tinker：把<span class=\"nowrap\">抓取链路</span><span class=\"nowrap\">搬进 MCP</span>",
+      "type": "element",
+      "page": "index page",
+      "context": "tinker project case",
+      "tag": "h3",
+      "hasHtml": true
+    },
+    "ui.copy.done": {
+      "zh": "邮箱已复制",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "ui.copy.failed": {
+      "zh": "复制失败，请手动选择邮箱地址",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "ui.lang.change": {
+      "zh": "切换语言（{code}）",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "ui.lang.menu": {
+      "zh": "选择语言",
+      "type": "ui",
+      "page": "index page",
+      "context": "language menu label",
+      "tag": "div",
+      "hasHtml": false
+    },
+    "ui.menu.close": {
+      "zh": "关闭导航菜单",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "ui.menu.open": {
+      "zh": "打开导航菜单",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "ui.theme.toDark": {
+      "zh": "切换到深色模式",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "ui.theme.toLight": {
+      "zh": "切换到浅色模式",
+      "type": "ui",
+      "page": "index page",
+      "context": "UI / JavaScript",
+      "tag": "",
+      "hasHtml": false
+    },
+    "warrior.b1": {
+      "zh": "<strong>训练管线</strong>：基于 Isaac Lab + rsl_rl 训练 Booster T1 的行走与速度跟踪（观测 / 动作映射、地形课程），以足间距、摆动高度、支撑时长与平滑项约束步态。",
+      "type": "element",
+      "page": "index page",
+      "context": "warrior project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "warrior.b2": {
+      "zh": "<strong>策略修复与部署</strong>：把并腿、单腿主导、自干涉这类「投机最优解」改写为连续可导约束项，叠加镜像对称增强；TorchScript 策略接入 <code>booster_deploy</code>，经 MuJoCo sim2sim 验证。",
+      "type": "element",
+      "page": "index page",
+      "context": "warrior project case",
+      "tag": "li",
+      "hasHtml": true
+    },
+    "warrior.figure.aria": {
+      "zh": "人形机器人步态示意：左右脚交替支撑与摆动，以及足间距、摆动高度、支撑时长与平滑约束",
+      "type": "attribute",
+      "page": "index page",
+      "context": "warrior project case",
+      "tag": "svg",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "warrior.meta.role": {
+      "zh": "人形机器人强化学习（Booster T1）",
+      "type": "element",
+      "page": "index page",
+      "context": "warrior project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "warrior.title": {
+      "zh": "巴图鲁：用可导约束修正「投机步态」",
+      "type": "element",
+      "page": "index page",
+      "context": "warrior project case",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "work.lead": {
+      "zh": "从机械臂抓取到人形步态，再到无人机任务系统。除了算法，我更关心让算法在整机上跑通的那部分工程。",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "work.title": {
+      "zh": "项目经历",
+      "type": "element",
+      "page": "index page",
+      "context": "work section",
+      "tag": "h2",
+      "hasHtml": false
+    }
+  }
+}

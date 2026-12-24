@@ -3,24 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 · 杨涌玉</title>
+  <title data-i18n="notfound.title">404 · 杨涌玉</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var stored = localStorage.getItem('yy-lang');
+        var lang = (stored === 'en' || stored === 'de' || stored === 'zh') ? stored : 'zh';
+        root.dataset.lang = lang;
+        root.lang = lang === 'zh' ? 'zh-CN' : lang;
+        if (lang !== 'zh') {
+          root.dataset.langPending = 'true';
+          window.setTimeout(function () {
+            if (root.dataset.langPending) root.removeAttribute('data-lang-pending');
+          }, 2500);
+        }
+      } catch (err) {
+        root.dataset.lang = 'zh';
+      }
+    })();
+  </script>
 </head>
 <body>
   <main class="nf">
     <div class="nf-inner">
+      <div class="nf-lang" role="group" aria-label="选择语言" data-i18n-aria-label="ui.lang.menu">
+        <button type="button" data-set-lang="zh" lang="zh-CN" aria-current="true">中文</button>
+        <button type="button" data-set-lang="en" lang="en">English</button>
+        <button type="button" data-set-lang="de" lang="de">Deutsch</button>
+      </div>
       <a class="brand nf-brand" href="/">
         <span class="brand-mark" aria-hidden="true">Y</span>
-        <span class="brand-text">杨涌玉<span class="brand-dot">.</span></span>
-        <span class="sr-only">返回首页</span>
+        <span class="brand-text" lang="zh-CN">杨涌玉<span class="brand-dot">.</span></span>
+        <span class="sr-only" data-i18n="home.return">返回首页</span>
       </a>
       <p class="section-kicker"><span class="idx">404</span><span class="slash">/</span><span>Not Found</span></p>
-      <h1>这里什么也没有。</h1>
-      <p>页面可能已经移动，或者从未存在过。</p>
-      <a class="btn btn-primary" href="/">回到首页</a>
+      <h1 data-i18n="notfound.h1">这里什么也没有。</h1>
+      <p data-i18n="notfound.text">页面可能已经移动，或者从未存在过。</p>
+      <a class="btn btn-primary" href="/" data-i18n="notfound.home">回到首页</a>
     </div>
   </main>
+  <script src="/assets/js/i18n-data.js" defer></script>
+  <script src="/assets/js/i18n.js" defer></script>
 </body>
 </html>

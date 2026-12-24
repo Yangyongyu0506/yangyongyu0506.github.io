@@ -6,6 +6,16 @@
 (function () {
   'use strict';
 
+  function tr(key, fallback) {
+    try {
+      if (window.YYI18N && typeof window.YYI18N.t === 'function') {
+        var value = window.YYI18N.t(key);
+        if (value) return value;
+      }
+    } catch (err) { /* translation unavailable */ }
+    return fallback;
+  }
+
   var root = document.documentElement;
   var main = document.getElementById('main');
   var header = document.getElementById('site-header');
@@ -30,9 +40,11 @@
   function applyTheme(theme, persist) {
     root.dataset.theme = theme;
     if (themeButton) {
-      var next = theme === 'dark' ? '浅色' : '深色';
-      themeButton.setAttribute('aria-label', '切换到' + next + '模式');
-      themeButton.setAttribute('title', '切换到' + next + '模式');
+      var label = theme === 'dark'
+        ? tr('ui.theme.toLight', '切换到浅色模式')
+        : tr('ui.theme.toDark', '切换到深色模式');
+      themeButton.setAttribute('aria-label', label);
+      themeButton.setAttribute('title', label);
     }
     if (persist) {
       try {
@@ -68,7 +80,9 @@
   function setMenu(open) {
     if (!menuButton || !mobileNav) return;
     menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuButton.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    menuButton.setAttribute('aria-label', open
+      ? tr('ui.menu.close', '关闭导航菜单')
+      : tr('ui.menu.open', '打开导航菜单'));
     mobileNav.classList.toggle('is-open', open);
     mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
     mobileNav.toggleAttribute('inert', !open);
@@ -78,6 +92,9 @@
   }
 
   if (menuButton && mobileNav) {
+    menuButton.setAttribute('aria-label', menuButton.getAttribute('aria-expanded') === 'true'
+      ? tr('ui.menu.close', '关闭导航菜单')
+      : tr('ui.menu.open', '打开导航菜单'));
     menuButton.addEventListener('click', function () {
       setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
     });
@@ -169,6 +186,17 @@
     });
   }
 
+  /* ---------- Refresh labels after a language change ---------- */
+  document.addEventListener('yy:languagechange', function () {
+    if (themeButton) applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+    if (menuButton) {
+      var open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-label', open
+        ? tr('ui.menu.close', '关闭导航菜单')
+        : tr('ui.menu.open', '打开导航菜单'));
+    }
+  });
+
   /* ---------- Copy email ---------- */
   var copyButton = document.getElementById('copy-email');
   var toastTimer = null;
@@ -218,11 +246,11 @@
       var email = copyButton.getAttribute('data-email') || '';
       copyText(email).then(function (ok) {
         if (!ok) {
-          showToast('复制失败，请手动选择邮箱地址');
+          showToast(tr('ui.copy.failed', '复制失败，请手动选择邮箱地址'));
           return;
         }
         copyButton.classList.add('is-copied');
-        showToast('邮箱已复制');
+        showToast(tr('ui.copy.done', '邮箱已复制'));
         window.setTimeout(function () {
           copyButton.classList.remove('is-copied');
         }, 1800);
