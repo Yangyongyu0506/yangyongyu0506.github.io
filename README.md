@@ -20,7 +20,7 @@
 - **开源与协作**：`ros-perception/image_pipeline` PR #1264、IARC-THU、tinkerfuroc
 - **实践经历**：北京厘清智能、天津昊晨科技
 - **技术能力**：精简为 4 类核心栈；**联系方式**与一页版中文简历 PDF
-- **个人兴趣**：无人机、单片机、PCB、机器人开发，各附一段视频
+- **个人兴趣**：PCB、单片机、机器人开发、无人机，每项配一句个人化文案和一段视频
 - **项目视频**：IARC Mission 10 仿真录屏、机器人巴图鲁挑战赛 Booster T1 运控模型仿真验证
 
 内容整理自个人简历与 GitHub 仓库，项目日期和数字均以简历 / 仓库为准。
@@ -37,13 +37,13 @@
 
 - 纯静态 HTML / CSS / JS，无框架、无构建步骤，推送到 `main` 即由 GitHub Pages 发布
 - 客户端三语切换：中文默认，英文 / 德文放在 `assets/js/i18n-data.js`；切换时同步更新 `<html lang>`、标题、meta、正文、按钮和 aria 标签，并写入 `localStorage`（`yy-lang`）
-- 自托管字体子集：Noto Sans SC（400 / 700）、Noto Serif SC（700）、IBM Plex Mono（400 / 500），按页面实际用字裁剪，总计约 260 KB
+- 自托管字体子集：Noto Sans SC（400 / 700）、Noto Serif SC（700）、IBM Plex Mono（400 / 500），按页面实际用字裁剪，总计约 265 KB
 - 浅色 / 深色主题：跟随系统，可手动切换并记住选择
 - 响应式布局：桌面、平板、手机；移动端为全屏菜单，背景内容在菜单打开时置为 `inert`
 - 无障碍：语义化标题与地标、跳转链接、键盘焦点样式、`prefers-reduced-motion`、`html[lang]` 随语言更新；axe-core 检查无违规
 - 404 页同样支持三语，并有独立语言按钮；技术图注、SVG 标注和设计性英文小标签保留英文
 - 三个项目配图为手写 SVG（MCP 工具矩阵、评分感知 A* 栅格、人形步态图）；IARC 与巴图鲁项目页内同时嵌入仿真视频
-- 6 段本地 MP4 视频（2 段项目仿真 + 4 段个人兴趣），原生 controls、poster 预览、无自动播放，仅预加载元数据，不依赖第三方平台
+- 6 段本地 MP4 视频（2 段项目仿真 + 4 段个人兴趣，均已移除音轨），原生 controls、poster 预览、无自动播放，仅预加载元数据，不依赖第三方平台
 - 页面加载无第三方请求：没有字体 CDN、统计脚本或外部 JS
 
 ## 本地预览
@@ -89,7 +89,7 @@ python3 -m http.server 8000
 - **简历**：用同名文件替换 `assets/files/yangyongyu-resume-zh.pdf`
 - **文案**：直接编辑 `index.html`。新增中文后运行 `python3 tools/subset-fonts.py` 重新裁剪字体子集（需要本机有 Noto CJK 字体、`fonttools` 和 `brotli`；脚本顶部的字体路径可改）
 - **分享图**：打开 `tools/og.html`，以 1200×630 截图后覆盖 `assets/img/og.png`
-- **视频**：替换 `assets/videos/` 下同名 MP4；封面在 `assets/img/video/`，`index.html` 里对应的 `<video>` 标签引用它们。视频默认不自动播放，仅预加载元数据，点击后播放
+- **视频**：替换 `assets/videos/` 下同名 MP4；封面在 `assets/img/video/`，`index.html` 里对应的 `<video>` 标签引用它们。视频已移除音轨，默认不自动播放，仅预加载元数据，点击后播放
 - **翻译**：改 `i18n/en.json` / `i18n/de.json` 后运行 `python3 tools/build-i18n.py`；若新增了字符，再运行 `python3 tools/subset-fonts.py`。中文源文在 `index.html` / `404.html` 中，同时保留一份在 `i18n/source.json` 供翻译与校对
 - **项目图**：`index.html` 中三个 `.plot-svg` 为内联 SVG，改文案无需动它们
 

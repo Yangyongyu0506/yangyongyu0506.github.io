@@ -406,7 +406,7 @@
       "hasHtml": false
     },
     "interests.lead": {
-      "zh": "无人机、单片机、PCB、机器人开发——课堂和项目之外，我一直在折腾的四件事。",
+      "zh": "课堂和项目之外，让我持续着迷的四件事。",
       "type": "element",
       "page": "index page",
       "context": "interests section",
@@ -414,7 +414,7 @@
       "hasHtml": false
     },
     "interests.mcu.body": {
-      "zh": "STM32 开发板与屏幕调试记录。",
+      "zh": "我喜欢用几行代码，让一块小小的芯片按我的想法去感知、去回应。",
       "type": "element",
       "page": "index page",
       "context": "interests section",
@@ -439,7 +439,7 @@
       "attr": "aria-label"
     },
     "interests.pcb.body": {
-      "zh": "PCB 设计与打样记录。",
+      "zh": "我享受把图纸变成能触摸的电路板，那些走线里藏着我的想法。",
       "type": "element",
       "page": "index page",
       "context": "interests section",
@@ -464,7 +464,7 @@
       "attr": "aria-label"
     },
     "interests.robot.body": {
-      "zh": "机器人开发与仿真调试记录。",
+      "zh": "我着迷于把零件、电路和代码装进同一具身体，再让它真的动起来。",
       "type": "element",
       "page": "index page",
       "context": "interests section",
@@ -497,7 +497,7 @@
       "hasHtml": false
     },
     "interests.uav.body": {
-      "zh": "无人机的飞行与调试记录。",
+      "zh": "我享受在天空中自由翱翔的感觉。",
       "type": "element",
       "page": "index page",
       "context": "interests section",
