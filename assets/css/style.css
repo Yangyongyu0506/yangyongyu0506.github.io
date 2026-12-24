@@ -1212,6 +1212,24 @@ code {
 
 /* ---------- Figures ---------- */
 .feature-visual { margin: 0; }
+.feature-visual figure { margin: 0; }
+.video-figure { margin: 0; }
+.video-frame {
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid rgba(244, 239, 228, .11);
+  border-radius: 4px;
+  background: #111214;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: #0c0d0f;
+}
+.plot-figure { margin: 18px 0 0; }
+.plot-caption .caption-text { color: inherit; }
 .plot {
   position: relative;
   overflow: hidden;
@@ -1750,7 +1768,7 @@ code {
   grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
   align-items: start;
   gap: 14px 40px;
-  padding: 22px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 .stack-row dt {
@@ -1778,6 +1796,48 @@ code {
   font-size: 11.5px;
   line-height: 1;
   white-space: nowrap;
+}
+
+/* ---------- Interests / hobby videos ---------- */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+}
+.hobby-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.hobby-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #0c0d0f;
+}
+.hobby-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0c0d0f;
+}
+.hobby-copy { padding: 16px 18px 18px; }
+.hobby-copy h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.hobby-copy p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+  text-wrap: pretty;
 }
 
 /* ---------- Contact ---------- */
@@ -2060,14 +2120,18 @@ html[data-lang-pending] body { visibility: hidden; }
   .lede-br { display: none; }
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1120px) {
   .primary-nav { display: none; }
   .menu-toggle { display: grid; }
+}
+
+@media (max-width: 1040px) {
   .hero-inner { gap: 40px; }
   .lede-br { display: none; }
 }
 
 @media (max-width: 960px) {
+  .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
@@ -2110,6 +2174,10 @@ html[data-lang-pending] body { visibility: hidden; }
   .pr-foot { align-items: flex-start; }
   .contact-head h2 { font-size: clamp(36px, 10vw, 56px); }
   .contact-footer { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .hobby-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 680px) {

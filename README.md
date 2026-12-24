@@ -6,7 +6,9 @@
 
 ![桌面端首页（中文）](docs/preview-desktop.jpg)
 
-桌面端：[中文](docs/preview-desktop.jpg) · [English](docs/preview-en.jpg) · [Deutsch](docs/preview-de.jpg) · [语言菜单](docs/preview-language.jpg)
+桌面端：[中文](docs/preview-desktop.jpg) · [English](docs/preview-en.jpg) · [Deutsch](docs/preview-de.jpg) · [语言菜单](docs/preview-language.jpg) · [个人兴趣](docs/preview-interests.jpg)
+
+项目视频：[IARC Mission 10](docs/preview-iarc.jpg) · [巴图鲁 Booster T1](docs/preview-baturu.jpg)
 
 [完整页面](docs/preview-full.jpg) · [移动端](docs/preview-mobile.jpg) · [深色模式](docs/preview-dark.jpg)
 
@@ -17,8 +19,9 @@
 - **项目经历**：Tinker@FuRoC 机械臂 MCP 化、IARC Mission 10、机器人巴图鲁挑战赛（Booster T1）；OpenAMR、TankBot、芯动计划、CUADC
 - **开源与协作**：`ros-perception/image_pipeline` PR #1264、IARC-THU、tinkerfuroc
 - **实践经历**：北京厘清智能、天津昊晨科技
-- **技术能力**与**联系方式**
-- 一页版中文简历 PDF 下载
+- **技术能力**：精简为 4 类核心栈；**联系方式**与一页版中文简历 PDF
+- **个人兴趣**：无人机、单片机、PCB、机器人开发，各附一段视频
+- **项目视频**：IARC Mission 10 仿真录屏、机器人巴图鲁挑战赛 Booster T1 运控模型仿真验证
 
 内容整理自个人简历与 GitHub 仓库，项目日期和数字均以简历 / 仓库为准。
 
@@ -39,7 +42,8 @@
 - 响应式布局：桌面、平板、手机；移动端为全屏菜单，背景内容在菜单打开时置为 `inert`
 - 无障碍：语义化标题与地标、跳转链接、键盘焦点样式、`prefers-reduced-motion`、`html[lang]` 随语言更新；axe-core 检查无违规
 - 404 页同样支持三语，并有独立语言按钮；技术图注、SVG 标注和设计性英文小标签保留英文
-- 三个项目配图为手写 SVG（MCP 工具矩阵、评分感知 A* 栅格、人形步态图），不依赖图片素材
+- 三个项目配图为手写 SVG（MCP 工具矩阵、评分感知 A* 栅格、人形步态图）；IARC 与巴图鲁项目页内同时嵌入仿真视频
+- 6 段本地 MP4 视频（2 段项目仿真 + 4 段个人兴趣），原生 controls、poster 预览、无自动播放，仅预加载元数据，不依赖第三方平台
 - 页面加载无第三方请求：没有字体 CDN、统计脚本或外部 JS
 
 ## 本地预览
@@ -62,7 +66,9 @@ python3 -m http.server 8000
 │   │   ├── i18n.js
 │   │   └── i18n-data.js      # 生成的 en/de 词典
 │   ├── fonts/                # 字体子集与 OFL 许可
-│   ├── img/                  # favicon、分享图、纹理
+│   ├── img/                  # favicon、分享图、纹理、视频海报
+│   ├── img/video/            # 6 张视频封面
+│   ├── videos/               # 6 段 MP4 视频
 │   └── files/                # 简历 PDF
 ├── docs/                     # README 预览图
 ├── i18n/
@@ -83,6 +89,7 @@ python3 -m http.server 8000
 - **简历**：用同名文件替换 `assets/files/yangyongyu-resume-zh.pdf`
 - **文案**：直接编辑 `index.html`。新增中文后运行 `python3 tools/subset-fonts.py` 重新裁剪字体子集（需要本机有 Noto CJK 字体、`fonttools` 和 `brotli`；脚本顶部的字体路径可改）
 - **分享图**：打开 `tools/og.html`，以 1200×630 截图后覆盖 `assets/img/og.png`
+- **视频**：替换 `assets/videos/` 下同名 MP4；封面在 `assets/img/video/`，`index.html` 里对应的 `<video>` 标签引用它们。视频默认不自动播放，仅预加载元数据，点击后播放
 - **翻译**：改 `i18n/en.json` / `i18n/de.json` 后运行 `python3 tools/build-i18n.py`；若新增了字符，再运行 `python3 tools/subset-fonts.py`。中文源文在 `index.html` / `404.html` 中，同时保留一份在 `i18n/source.json` 供翻译与校对
 - **项目图**：`index.html` 中三个 `.plot-svg` 为内联 SVG，改文案无需动它们
 

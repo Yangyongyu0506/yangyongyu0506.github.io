@@ -139,7 +139,7 @@
   }
 
   /* ---------- Scroll state: header, progress, active section ---------- */
-  var sectionIds = ['research', 'work', 'open-source', 'experience', 'stack', 'contact'];
+  var sectionIds = ['research', 'work', 'open-source', 'experience', 'stack', 'interests', 'contact'];
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.primary-nav a'));
   var ticking = false;
 

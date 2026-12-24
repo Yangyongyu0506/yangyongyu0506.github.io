@@ -128,6 +128,7 @@
         <a href="#open-source" data-i18n="nav.open">开源</a>
         <a href="#experience" data-i18n="nav.experience">经历</a>
         <a href="#stack" data-i18n="nav.stack">能力</a>
+        <a href="#interests" data-i18n="nav.interests">兴趣</a>
         <a href="#contact" data-i18n="nav.contact">联系</a>
       </nav>
 
@@ -168,7 +169,8 @@
       <a href="#open-source"><span class="mnum">03</span><span class="mlabel" data-i18n="mobile.nav.open">开源与协作</span></a>
       <a href="#experience"><span class="mnum">04</span><span class="mlabel" data-i18n="mobile.nav.experience">实践经历</span></a>
       <a href="#stack"><span class="mnum">05</span><span class="mlabel" data-i18n="mobile.nav.stack">技术能力</span></a>
-      <a href="#contact"><span class="mnum">06</span><span class="mlabel" data-i18n="mobile.nav.contact">联系</span></a>
+      <a href="#interests"><span class="mnum">06</span><span class="mlabel" data-i18n="mobile.nav.interests">个人兴趣</span></a>
+      <a href="#contact"><span class="mnum">07</span><span class="mlabel" data-i18n="mobile.nav.contact">联系</span></a>
     </div>
     <p class="mobile-nav-note">
       <span class="live-dot" aria-hidden="true"></span>
@@ -489,9 +491,18 @@
             </p>
           </header>
 
-          <figure class="feature-visual reveal" style="--d:1">
-            <div class="plot">
-              <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="评分感知路径规划示意：在地雷栅格中绕过危险区域，穿过绿区到达目标" data-i18n-aria-label="iarc.figure.aria">
+          <div class="feature-visual reveal" style="--d:1">
+            <figure class="video-figure">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" poster="assets/img/video/iarc_sim.jpg" width="1152" height="720" aria-label="IARC Mission 10 仿真录屏" data-i18n-aria-label="iarc.video.caption">
+                  <source src="assets/videos/iarc_sim.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="plot-caption"><span>VIDEO</span><span class="caption-text" data-i18n="iarc.video.caption">IARC Mission 10 仿真录屏</span></figcaption>
+            </figure>
+            <figure class="plot-figure">
+              <div class="plot">
+                <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="评分感知路径规划示意：在地雷栅格中绕过危险区域，穿过绿区到达目标" data-i18n-aria-label="iarc.figure.aria">
                 <defs>
                   <pattern id="iarc-grid" width="24" height="24" patternUnits="userSpaceOnUse">
                     <path d="M0 0H24M0 0V24" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
@@ -551,8 +562,9 @@
                 </g>
               </svg>
             </div>
-            <figcaption class="plot-caption"><span>FIG. 02</span> 25 candidates · 10 s timeout · U/D/L/R commands</figcaption>
-          </figure>
+              <figcaption class="plot-caption"><span>FIG. 02</span> 25 candidates · 10 s timeout · U/D/L/R commands</figcaption>
+            </figure>
+          </div>
 
           <div class="feature-body reveal" style="--d:1">
             <ul>
@@ -595,9 +607,18 @@
             </p>
           </header>
 
-          <figure class="feature-visual reveal" style="--d:1">
-            <div class="plot">
-              <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="人形机器人步态示意：左右脚交替支撑与摆动，以及足间距、摆动高度、支撑时长与平滑约束" data-i18n-aria-label="warrior.figure.aria">
+          <div class="feature-visual reveal" style="--d:1">
+            <figure class="video-figure">
+              <div class="video-frame">
+                <video controls playsinline preload="metadata" poster="assets/img/video/baturu.jpg" width="1280" height="720" aria-label="Booster T1 运控模型仿真验证" data-i18n-aria-label="warrior.video.caption">
+                  <source src="assets/videos/baturu.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="plot-caption"><span>VIDEO</span><span class="caption-text" data-i18n="warrior.video.caption">Booster T1 运控模型仿真验证</span></figcaption>
+            </figure>
+            <figure class="plot-figure">
+              <div class="plot">
+                <svg class="plot-svg" viewBox="0 0 520 360" role="img" aria-label="人形机器人步态示意：左右脚交替支撑与摆动，以及足间距、摆动高度、支撑时长与平滑约束" data-i18n-aria-label="warrior.figure.aria">
                 <text x="24" y="30" class="t-dim">GAIT / LEFT × RIGHT</text>
                 <text x="496" y="30" text-anchor="end" class="t-dim">BOOSTER T1 · SPEED TRACKING</text>
 
@@ -663,8 +684,9 @@
                 <text x="496" y="324" text-anchor="end" class="t-accent">SIM2SIM</text>
               </svg>
             </div>
-            <figcaption class="plot-caption"><span>FIG. 03</span> Isaac Lab → TorchScript → MuJoCo</figcaption>
-          </figure>
+              <figcaption class="plot-caption"><span>FIG. 03</span> Isaac Lab → TorchScript → MuJoCo</figcaption>
+            </figure>
+          </div>
 
           <div class="feature-body reveal" style="--d:1">
             <ul>
@@ -874,7 +896,7 @@
           <p class="section-kicker"><span class="idx">05</span><span class="slash">/</span><span>Stack</span></p>
           <div class="section-head-row">
             <h2 data-i18n="stack.title">技术能力</h2>
-            <p class="section-lead" data-i18n="stack.lead">能上机械臂，也能下到 MCU；从 ROS 2 到 Isaac Lab，习惯把整条链路自己接起来。</p>
+            <p class="section-lead" data-i18n="stack.lead">机械臂、人形与无人机系统；从感知、学习到控制，习惯把整条链路自己接起来。</p>
           </div>
         </header>
 
@@ -884,12 +906,8 @@
             <dd>
               <span class="chip">Python</span>
               <span class="chip">C++17</span>
-              <span class="chip">C</span>
-              <span class="chip">Kotlin (Android)</span>
               <span class="chip">Linux</span>
               <span class="chip">Git</span>
-              <span class="chip">CMake</span>
-              <span class="chip">Docker</span>
             </dd>
           </div>
           <div class="stack-row reveal" style="--d:1">
@@ -899,7 +917,6 @@
               <span class="chip">cuRobo</span>
               <span class="chip">GraspGen</span>
               <span class="chip">RealSense RGB-D</span>
-              <span class="chip" data-i18n="stack.chip.cartesian">IK / 笛卡尔控制</span>
             </dd>
           </div>
           <div class="stack-row reveal" style="--d:2">
@@ -907,8 +924,7 @@
             <dd>
               <span class="chip">ROS 2</span>
               <span class="chip" data-i18n="stack.chip.mcp">MCP 工具服务</span>
-              <span class="chip">PX4 + uXRCE-DDS</span>
-              <span class="chip">Gazebo / PX4 SITL</span>
+              <span class="chip">PX4</span>
               <span class="chip" data-i18n="stack.chip.khadas">Khadas VIM4 部署</span>
             </dd>
           </div>
@@ -916,15 +932,73 @@
             <dt data-i18n="stack.row4.label">学习与控制</dt>
             <dd>
               <span class="chip">Isaac Lab</span>
-              <span class="chip">rsl_rl (PPO)</span>
-              <span class="chip" data-i18n="stack.chip.curriculum">奖励 / 课程设计</span>
+              <span class="chip">PPO</span>
               <span class="chip">TorchScript</span>
               <span class="chip">MuJoCo</span>
-              <span class="chip">PyTorch</span>
-              <span class="chip">YOLOv8-OBB</span>
             </dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+
+    <!-- ================= Interests ================= -->
+    <section class="section section--alt" id="interests">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker"><span class="idx">06</span><span class="slash">/</span><span>Interests</span></p>
+          <div class="section-head-row">
+            <h2 data-i18n="interests.title">个人兴趣</h2>
+            <p class="section-lead" data-i18n="interests.lead">无人机、单片机、PCB、机器人开发——课堂和项目之外，我一直在折腾的四件事。</p>
+          </div>
+        </header>
+
+        <div class="hobby-grid">
+          <article class="hobby-card reveal" style="--d:0">
+            <div class="hobby-media">
+              <video controls playsinline preload="metadata" poster="assets/img/video/uav.jpg" width="544" height="958" aria-label="无人机飞行与调试视频" data-i18n-aria-label="interests.uav.video">
+                <source src="assets/videos/uav.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="hobby-copy">
+              <h3 data-i18n="interests.uav.title">无人机</h3>
+              <p data-i18n="interests.uav.body">无人机的飞行与调试记录。</p>
+            </div>
+          </article>
+          <article class="hobby-card reveal" style="--d:1">
+            <div class="hobby-media">
+              <video controls playsinline preload="metadata" poster="assets/img/video/stm32_mcu.jpg" width="1280" height="720" aria-label="单片机开发与调试视频" data-i18n-aria-label="interests.mcu.video">
+                <source src="assets/videos/stm32_mcu.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="hobby-copy">
+              <h3 data-i18n="interests.mcu.title">单片机</h3>
+              <p data-i18n="interests.mcu.body">STM32 开发板与屏幕调试记录。</p>
+            </div>
+          </article>
+          <article class="hobby-card reveal" style="--d:2">
+            <div class="hobby-media">
+              <video controls playsinline preload="metadata" poster="assets/img/video/pcb_design.jpg" width="720" height="1280" aria-label="PCB 设计与打样视频" data-i18n-aria-label="interests.pcb.video">
+                <source src="assets/videos/pcb_design.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="hobby-copy">
+              <h3 data-i18n="interests.pcb.title">PCB</h3>
+              <p data-i18n="interests.pcb.body">PCB 设计与打样记录。</p>
+            </div>
+          </article>
+          <article class="hobby-card reveal" style="--d:3">
+            <div class="hobby-media">
+              <video controls playsinline preload="metadata" poster="assets/img/video/robot_dev.jpg" width="720" height="720" aria-label="机器人开发与仿真调试视频" data-i18n-aria-label="interests.robot.video">
+                <source src="assets/videos/robot_dev.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="hobby-copy">
+              <h3 data-i18n="interests.robot.title">机器人开发</h3>
+              <p data-i18n="interests.robot.body">机器人开发与仿真调试记录。</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -936,7 +1010,7 @@
       </div>
       <div class="container contact-inner">
         <header class="contact-head">
-          <p class="section-kicker"><span class="idx">06</span><span class="slash">/</span><span>Contact</span></p>
+          <p class="section-kicker"><span class="idx">07</span><span class="slash">/</span><span>Contact</span></p>
           <h2 id="contact-title" data-i18n="contact.title">让下一个想法<br>真的动起来。</h2>
           <p class="contact-lead" data-i18n="contact.lead">实习、研究合作、开源协作，或者只是想聊聊机器人，都欢迎来信。</p>
         </header>

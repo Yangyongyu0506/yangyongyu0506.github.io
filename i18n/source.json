@@ -397,6 +397,130 @@
       "tag": "h3",
       "hasHtml": true
     },
+    "iarc.video.caption": {
+      "zh": "IARC Mission 10 仿真录屏",
+      "type": "element",
+      "page": "index page",
+      "context": "iarc project case",
+      "tag": "span",
+      "hasHtml": false
+    },
+    "interests.lead": {
+      "zh": "无人机、单片机、PCB、机器人开发——课堂和项目之外，我一直在折腾的四件事。",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "interests.mcu.body": {
+      "zh": "STM32 开发板与屏幕调试记录。",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "interests.mcu.title": {
+      "zh": "单片机",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "interests.mcu.video": {
+      "zh": "单片机开发与调试视频",
+      "type": "attribute",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "video",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "interests.pcb.body": {
+      "zh": "PCB 设计与打样记录。",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "interests.pcb.title": {
+      "zh": "PCB",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "interests.pcb.video": {
+      "zh": "PCB 设计与打样视频",
+      "type": "attribute",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "video",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "interests.robot.body": {
+      "zh": "机器人开发与仿真调试记录。",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "interests.robot.title": {
+      "zh": "机器人开发",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "interests.robot.video": {
+      "zh": "机器人开发与仿真调试视频",
+      "type": "attribute",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "video",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
+    "interests.title": {
+      "zh": "个人兴趣",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "h2",
+      "hasHtml": false
+    },
+    "interests.uav.body": {
+      "zh": "无人机的飞行与调试记录。",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "p",
+      "hasHtml": false
+    },
+    "interests.uav.title": {
+      "zh": "无人机",
+      "type": "element",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "h3",
+      "hasHtml": false
+    },
+    "interests.uav.video": {
+      "zh": "无人机飞行与调试视频",
+      "type": "attribute",
+      "page": "index page",
+      "context": "interests section",
+      "tag": "video",
+      "hasHtml": false,
+      "attr": "aria-label"
+    },
     "link.gcsSource": {
       "zh": "地面站源码",
       "type": "element",
@@ -540,6 +664,14 @@
       "page": "index page",
       "context": "mobile navigation",
       "tag": "span",
+      "hasHtml": false
+    },
+    "mobile.nav.interests": {
+      "zh": "个人兴趣",
+      "type": "element",
+      "page": "index page",
+      "context": "mobile navigation",
+      "tag": "a",
       "hasHtml": false
     },
     "mobile.nav.note": {
@@ -745,6 +877,14 @@
     },
     "nav.experience": {
       "zh": "经历",
+      "type": "element",
+      "page": "index page",
+      "context": "site header and navigation",
+      "tag": "a",
+      "hasHtml": false
+    },
+    "nav.interests": {
+      "zh": "兴趣",
       "type": "element",
       "page": "index page",
       "context": "site header and navigation",
@@ -1032,22 +1172,6 @@
       "tag": "a",
       "hasHtml": false
     },
-    "stack.chip.cartesian": {
-      "zh": "IK / 笛卡尔控制",
-      "type": "element",
-      "page": "index page",
-      "context": "stack section",
-      "tag": "span",
-      "hasHtml": false
-    },
-    "stack.chip.curriculum": {
-      "zh": "奖励 / 课程设计",
-      "type": "element",
-      "page": "index page",
-      "context": "stack section",
-      "tag": "span",
-      "hasHtml": false
-    },
     "stack.chip.khadas": {
       "zh": "Khadas VIM4 部署",
       "type": "element",
@@ -1065,7 +1189,7 @@
       "hasHtml": false
     },
     "stack.lead": {
-      "zh": "能上机械臂，也能下到 MCU；从 ROS 2 到 Isaac Lab，习惯把整条链路自己接起来。",
+      "zh": "机械臂、人形与无人机系统；从感知、学习到控制，习惯把整条链路自己接起来。",
       "type": "element",
       "page": "index page",
       "context": "stack section",
@@ -1280,6 +1404,14 @@
       "page": "index page",
       "context": "warrior project case",
       "tag": "h3",
+      "hasHtml": false
+    },
+    "warrior.video.caption": {
+      "zh": "Booster T1 运控模型仿真验证",
+      "type": "element",
+      "page": "index page",
+      "context": "warrior project case",
+      "tag": "span",
       "hasHtml": false
     },
     "work.lead": {
