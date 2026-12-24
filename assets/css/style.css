@@ -777,6 +777,11 @@ html[lang="en"] .hero-name,
 html[lang="de"] .hero-name {
   font-size: clamp(56px, 6vw, 88px);
 }
+/* The romanized caption below the Chinese name is redundant in EN/DE. */
+html[lang="en"] .hero-latin,
+html[lang="de"] .hero-latin {
+  display: none;
+}
 
 /* Long German compounds must not widen the mobile layout viewport. */
 .section-head h2,
