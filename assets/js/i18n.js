@@ -98,6 +98,12 @@
     if (supported.indexOf(lang) === -1) return;
     setCurrent(lang);
 
+    // The display name switches between the Chinese and Latin forms.
+    var names = document.querySelectorAll('[data-name]');
+    for (var n = 0; n < names.length; n++) {
+      names[n].lang = lang === 'zh' ? 'zh-CN' : lang;
+    }
+
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];

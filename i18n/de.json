@@ -151,5 +151,8 @@
   "warrior.meta.role": "Reinforcement Learning für humanoide Roboter (Booster T1)",
   "warrior.title": "Baturu: Reward-Hacking-Gangarten mit differenzierbaren Constraints korrigieren",
   "work.lead": "Vom Greifen mit dem Roboterarm über die Gangarten humanoider Roboter bis hin zu UAV-Missionssystemen. Neben den Algorithmen interessiert mich vor allem die Ingenieursarbeit, die sie im Gesamtsystem zum Laufen bringt.",
-  "work.title": "Projekte"
+  "work.title": "Projekte",
+  "name.display": "Yongyu Yang",
+  "meta.author": "Yongyu Yang",
+  "meta.ogSiteName": "Yongyu Yang"
 }

@@ -27,7 +27,10 @@
     "contact.title": "Preserve the line break (<br>) if it reads naturally.",
     "exp1.text": "Preserve the Evo-RL <a ...> link markup and href exactly.",
     "ui.lang.menu": "Visible language menu options are native names (中文 / English / Deutsch) and are not translated.",
-    "more.mini3.title": "芯动计划 = Xindong Program; 循迹仿真器 = line-following simulator."
+    "more.mini3.title": "芯动计划 = Xindong Program; 循迹仿真器 = line-following simulator.",
+    "name.display": "English/German pages display the Latin name \"Yongyu Yang\"; the Chinese page keeps 杨涌玉.",
+    "meta.author": "English/German metadata uses \"Yongyu Yang\".",
+    "meta.ogSiteName": "English/German metadata uses \"Yongyu Yang\"."
   },
   "keys": {
     "action.copyEmail": {
@@ -426,6 +429,15 @@
       "tag": "span",
       "hasHtml": false
     },
+    "meta.author": {
+      "zh": "杨涌玉 Yongyu Yang",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
     "meta.description": {
       "zh": "清华大学自动化系本科生杨涌玉的个人主页：机器人操作、人形机器人强化学习与多机自主系统。Tinker@FuRoC 操作组、IARC Mission 10 队长、机器人巴图鲁挑战赛。",
       "type": "attribute",
@@ -446,6 +458,15 @@
     },
     "meta.ogLocale": {
       "zh": "zh_CN",
+      "type": "attribute",
+      "page": "index page",
+      "context": "head metadata",
+      "tag": "meta",
+      "hasHtml": false,
+      "attr": "content"
+    },
+    "meta.ogSiteName": {
+      "zh": "杨涌玉 · Yongyu Yang",
       "type": "attribute",
       "page": "index page",
       "context": "head metadata",
@@ -695,6 +716,14 @@
       "page": "index page",
       "context": "work section",
       "tag": "h3",
+      "hasHtml": false
+    },
+    "name.display": {
+      "zh": "杨涌玉",
+      "type": "element",
+      "page": "index page and 404 page",
+      "context": "hero title / header brand / 404 brand",
+      "tag": "span",
       "hasHtml": false
     },
     "nav.aria": {

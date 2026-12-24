@@ -772,6 +772,11 @@ html[lang="de"] .hero-desc {
   font-size: 12.5px;
   line-height: 1.75;
 }
+/* The Latin form of the name is wider than the three-character Chinese name. */
+html[lang="en"] .hero-name,
+html[lang="de"] .hero-name {
+  font-size: clamp(56px, 6vw, 88px);
+}
 
 /* Long German compounds must not widen the mobile layout viewport. */
 .section-head h2,
@@ -2134,6 +2139,12 @@ html[data-lang-pending] body { visibility: hidden; }
 }
 
 @media (max-width: 420px) {
+  html[lang="en"] .header-inner,
+  html[lang="de"] .header-inner { gap: 12px; }
+  html[lang="en"] .brand,
+  html[lang="de"] .brand { gap: 7px; font-size: 13.5px; }
+  html[lang="en"] .brand-mark,
+  html[lang="de"] .brand-mark { width: 24px; height: 24px; font-size: 16px; }
   .lang-button { padding: 0 5px; gap: 4px; }
   .lang-button .lang-chevron { display: none; }
   .section-head h2 { font-size: 34px; }

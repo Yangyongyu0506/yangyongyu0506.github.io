@@ -26,7 +26,9 @@
 
 页头的语言按钮可在 **中文 / English / Deutsch** 之间即时切换（无刷新），选择保存在 `localStorage['yy-lang']`；默认中文。英文、德文文案在 `i18n/en.json` / `i18n/de.json`，中文源文在页面中，并在 `i18n/source.json` 保留一份供翻译与校对；运行 `python3 tools/build-i18n.py` 生成 `assets/js/i18n-data.js`。
 
-切换语言时会同步更新 `<html lang>`、页面标题、description / OG / Twitter meta、导航、按钮、动态提示和 aria 标签；404 页也可切换。图注、SVG 标注和 `CASE` / `FIG.` / `FILES` 等设计性英文小标签保留英文；简历 PDF 目前只有中文版，英文 / 德文按钮中会注明 (Chinese PDF) / (chinesisches PDF)。英文、德文首屏的导语字号略小，以容纳更长的文案，并在常见桌面宽度下保持首屏完整（更窄的窗口会自然滚动）。
+切换语言时会同步更新 `<html lang>`、页面标题、description / OG / Twitter meta、导航、按钮、动态提示和 aria 标签；404 页也可切换。英文、德文版的大标题、页头品牌、404 品牌以及作者 / site name 元数据统一显示为 **Yongyu Yang**；中文版保留杨涌玉。
+
+图注、SVG 标注和 `CASE` / `FIG.` / `FILES` 等设计性英文小标签保留英文；简历 PDF 目前只有中文版，英文 / 德文按钮中会注明 (Chinese PDF) / (chinesisches PDF)。英文、德文首屏的姓名与导语字号略作调整，以容纳更长的拉丁名字和文案，并在常见桌面宽度下保持首屏完整（更窄的窗口会自然滚动）。
 
 ## 技术实现
 

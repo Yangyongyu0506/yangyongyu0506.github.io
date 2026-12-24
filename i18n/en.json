@@ -151,5 +151,8 @@
   "warrior.meta.role": "Humanoid reinforcement learning (Booster T1)",
   "warrior.title": "Baturu: Fixing reward-hacking gaits with differentiable constraints",
   "work.lead": "From robotic-arm grasping to humanoid gaits to UAV mission systems. Beyond the algorithms, I care most about the engineering that makes them run on the full robot.",
-  "work.title": "Project Experience"
+  "work.title": "Project Experience",
+  "name.display": "Yongyu Yang",
+  "meta.author": "Yongyu Yang",
+  "meta.ogSiteName": "Yongyu Yang"
 }
