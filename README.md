@@ -20,7 +20,7 @@
 - **开源与协作**：`ros-perception/image_pipeline` PR #1264、IARC-THU、tinkerfuroc
 - **实践经历**：北京厘清智能、天津昊晨科技
 - **技术能力**：精简为 4 类核心栈；**联系方式**与一页版中文简历 PDF
-- **个人兴趣**：PCB、单片机、机器人开发、无人机，每项配一句个人化文案和一段视频
+- **个人兴趣**：PCB、单片机、机器人开发、无人机，每项配一段个人化文案和一段视频
 - **项目视频**：Tinker Robot Viewer 位姿示教预览、IARC Mission 10 仿真录屏、机器人巴图鲁挑战赛 Booster T1 运控模型仿真验证
 
 内容整理自个人简历与 GitHub 仓库，项目日期和数字均以简历 / 仓库为准。
@@ -37,7 +37,7 @@
 
 - 纯静态 HTML / CSS / JS，无框架、无构建步骤，推送到 `main` 即由 GitHub Pages 发布
 - 客户端三语切换：中文默认，英文 / 德文放在 `assets/js/i18n-data.js`；切换时同步更新 `<html lang>`、标题、meta、正文、按钮和 aria 标签，并写入 `localStorage`（`yy-lang`）
-- 自托管字体子集：Noto Sans SC（400 / 700）、Noto Serif SC（700）、IBM Plex Mono（400 / 500），按页面实际用字裁剪，总计约 265 KB
+- 自托管字体子集：Noto Sans SC（400 / 700）、Noto Serif SC（700）、IBM Plex Mono（400 / 500），按页面实际用字裁剪，总计约 260 KB
 - 浅色 / 深色主题：跟随系统，可手动切换并记住选择
 - 响应式布局：桌面、平板、手机；移动端为全屏菜单，背景内容在菜单打开时置为 `inert`
 - 无障碍：语义化标题与地标、跳转链接、键盘焦点样式、`prefers-reduced-motion`、`html[lang]` 随语言更新；axe-core 检查无违规

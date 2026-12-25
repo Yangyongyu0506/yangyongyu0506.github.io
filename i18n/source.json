@@ -414,7 +414,7 @@
       "hasHtml": false
     },
     "interests.mcu.body": {
-      "zh": "我喜欢用几行代码，让一块小小的芯片按我的想法去感知、去回应。",
+      "zh": "连接代码与硬件的桥梁",
       "type": "element",
       "page": "index page",
       "context": "interests section",
@@ -439,7 +439,7 @@
       "attr": "aria-label"
     },
     "interests.pcb.body": {
-      "zh": "我享受把图纸变成能触摸的电路板，那些走线里藏着我的想法。",
+      "zh": "为自己定制物理世界的前端",
       "type": "element",
       "page": "index page",
       "context": "interests section",
@@ -464,7 +464,7 @@
       "attr": "aria-label"
     },
     "interests.robot.body": {
-      "zh": "我着迷于把零件、电路和代码装进同一具身体，再让它真的动起来。",
+      "zh": "用软件与硬件，创造出一个新生命",
       "type": "element",
       "page": "index page",
       "context": "interests section",

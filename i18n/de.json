@@ -163,13 +163,13 @@
   "interests.uav.body": "Ich genieße das Gefühl, frei am Himmel zu fliegen.",
   "interests.uav.video": "Drohnen-Flug- und Testvideo",
   "interests.mcu.title": "Mikrocontroller",
-  "interests.mcu.body": "Ich liebe es, mit ein paar Zeilen Code einen winzigen Chip dazu zu bringen, zu spüren und zu reagieren, wie ich es mir vorstelle.",
+  "interests.mcu.body": "Die Brücke zwischen Code und Hardware.",
   "interests.mcu.video": "MCU-Entwicklungs- und Debugging-Video",
   "interests.pcb.title": "PCB",
-  "interests.pcb.body": "Ich genieße es, aus einer Zeichnung eine greifbare Platine zu machen – in den Leiterbahnen stecken meine Ideen.",
+  "interests.pcb.body": "Mein eigenes Frontend zur physischen Welt.",
   "interests.pcb.video": "PCB-Design- und Fertigungsvideo",
   "interests.robot.title": "Robotikentwicklung",
-  "interests.robot.body": "Mich fasziniert es, Teile, Schaltungen und Code in einen Körper zu stecken und ihn dann zum Leben zu bringen.",
+  "interests.robot.body": "Mit Software und Hardware ein neues Leben erschaffen.",
   "interests.robot.video": "Robotikentwicklungs- und Simulations-Debugging-Video",
   "tinker.video.caption": "Tinker Robot Viewer: Endeffektor für CPU-IK-Vorschau ziehen"
 }

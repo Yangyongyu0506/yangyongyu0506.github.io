@@ -163,13 +163,13 @@
   "interests.uav.body": "I enjoy the feeling of flying freely in the sky.",
   "interests.uav.video": "UAV flight and tuning video",
   "interests.mcu.title": "MCU",
-  "interests.mcu.body": "I love using a few lines of code to make a tiny chip sense and respond the way I imagine.",
+  "interests.mcu.body": "The bridge between code and hardware.",
   "interests.mcu.video": "MCU development and debugging video",
   "interests.pcb.title": "PCB",
-  "interests.pcb.body": "I enjoy turning a drawing into a circuit board I can hold — the traces carry my ideas.",
+  "interests.pcb.body": "Building my own front end to the physical world.",
   "interests.pcb.video": "PCB design and fabrication video",
   "interests.robot.title": "Robot Development",
-  "interests.robot.body": "I am fascinated by fitting parts, circuits, and code into one body and watching it come to life.",
+  "interests.robot.body": "Creating a new life with software and hardware.",
   "interests.robot.video": "Robot development and simulation debugging video",
   "tinker.video.caption": "Tinker Robot Viewer: dragging the end effector for CPU IK previews"
 }
